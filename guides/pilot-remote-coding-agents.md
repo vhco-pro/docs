@@ -324,9 +324,14 @@ Tailscale, user lingering and at least one authenticated agent CLI.
 The helper repeats the first-server layout under
 `~/.local/share/paseo/{runtime,state,workspace}` with the same pinned release.
 It binds the daemon to loopback, disables the relay and plugins, and installs a
-`paseo.service` user unit with an explicit Node path and the agents' PATH. It
-publishes one unused tailnet-only Serve port and refuses a port that another
-route already uses.
+`paseo.service` user unit with an explicit Node path and the agents' PATH.
+
+By default a server is SSH-only: the helper creates no Tailscale Serve route
+and removes any route that proxies to the daemon port. Clients reach the daemon
+through the app's **Remote SSH** host type, which runs the system `ssh` with
+`-W 127.0.0.1:<daemon port>` and needs no remote shell. Publish an HTTPS route
+only when a phone or browser must reach that server; the helper then picks one
+unused tailnet-only Serve port and refuses a port another route already uses.
 
 `paseo daemon set-password` needs a terminal, and `daemon config set` refuses
 the password key. The helper therefore generates the password on the operator
@@ -334,12 +339,32 @@ host and hashes it with the package's `hashDaemonPassword`. It writes only the
 hash through the package's persisted-config API. The plaintext stays in a mode
 600 file on the operator host; the server never receives it.
 
-Verification covers HTTPS health, rejection without a password and acceptance
-with the stored one. The WebSocket returns 503 until daemon bootstrap
+Verification covers rejection without a password and acceptance with the
+stored one over the server's transport, plus HTTPS health when published. The WebSocket returns 503 until daemon bootstrap
 finishes, so retry briefly before treating it as a failure. Run one minimal
 agent turn to prove the agent CLI starts and is authenticated. A provider
 usage-limit error still proves the transport but blocks acceptance.
 
-To link the Mac, copy the password from the operator host straight to the Mac
-clipboard over SSH and add a **Direct connection** with SSL on and the Serve
-port. Clear the clipboard afterwards.
+To link the Mac, the helper:
+
+1. Creates one dedicated Paseo key on the Mac.
+2. Authorizes it on the server as
+   `restrict,port-forwarding,permitopen="127.0.0.1:<daemon port>",command="/bin/false"`.
+   The key can then open only the daemon port; shell access and any other
+   forward are refused. `restrict` alone still permits commands, so keep the
+   forced command.
+3. Pins the server's host key and adds a `paseo-<server>` alias to the Mac's
+   SSH config.
+4. Tests the tunnel and the shell refusal from the Mac.
+5. Adds the host to the desktop app's own host registry: label, a **Remote
+   SSH** connection to `paseo-<server>` with the daemon port, and the daemon
+   password.
+
+Pairing links and QR codes are relay-only, so the helper cannot add the host
+that way. Instead it restarts the app once with a temporary loopback DevTools
+port. It then upserts the entry in the app's local storage, reloads the app
+and confirms that the entry passed the app's strict schema check. The app drops
+the whole registry when any entry fails that check, so the helper backs up the
+previous registry and restores it on failure. The helper then relaunches the
+app without the debug port and succeeds only after the app has opened its
+`ssh -W` tunnel. The daemon password still applies through the tunnel.

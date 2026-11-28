@@ -92,7 +92,8 @@ and program lines accessible without page-wide scrolling or truncation.
 
 Use an icon in place of a repeated label when the icon is familiar in context. In an agent
 session row, put the harness icon beside the host name, such as `fedora-43`. Use a clock
-icon for the last verified time and reveal the exact timestamp on hover and keyboard focus.
+icon beside the local time and a short date, such as `23:05 · 28 Nov`. Reveal the full timestamp
+on hover and keyboard focus.
 Give the icons accessible names and keep unique values such as the host and issue number as text.
 
 Put the GitHub state icon beside the issue or pull request number. Open is green, merged

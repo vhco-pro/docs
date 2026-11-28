@@ -1,7 +1,7 @@
 ---
 title: "VH & Co product landing theme"
 type: guide
-description: "Use the blue product landing layout with a staged notebook reveal and restrained violet accents."
+description: "Use the approved notebook reveal, palette variants, and official logo for VH & Co and Content Intelligence."
 status: active
 ---
 
@@ -14,16 +14,21 @@ interfaces and documentation reading surfaces.
 ## Palette and layout
 
 Use a near-black canvas, white serif display headings, and quiet gray supporting
-text. Blue carries the stage lighting, links, and primary accents. Use
-`#6b9dff` as the blue accent and `#aa93d6` for small details such as a
-keyboard focus ring. Keep violet out of large background fields and text fills.
-Check contrast over the actual composited surfaces.
+text. Blue carries the stage lighting. Use `#6b9dff` for the blue accent.
 
-Give the product name, headline, explanation, and next action consistent
-positions. The generic example uses the same layout, button styles, lighting,
-and notebook motion as a product page. Fill its copy with lorem ipsum and leave
-its notebook screen empty. A product page can place its actual interface inside
-the same screen. Label sample data near the display.
+- **VH & Co** uses violet wherever the reference design used orange. Apply it
+  to the corresponding light, reflections, and accent controls throughout
+  the page. Use `#7952b3` for glow and `#a987db` when an accent needs greater
+  foreground contrast.
+- **Content Intelligence** uses blue for the corresponding accent colors in
+  the hero and lower sections.
+
+Use the [official VH & Co logo](https://vhco.pro/landing/vhco-github.png) in the
+header and animated footer of both variants. Give the product name, headline,
+explanation, and next action consistent positions. Use the same device geometry
+and reveal in both variants. Label sample data near the display.
+
+Check contrast over the actual composited surfaces.
 
 ## Notebook reveal
 

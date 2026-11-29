@@ -324,9 +324,15 @@ Tailscale, user lingering and at least one authenticated agent CLI.
 The helper repeats the first-server layout under
 `~/.local/share/paseo/{runtime,state,workspace}` with the same pinned release.
 It binds the daemon to loopback, disables the relay and plugins, and installs a
-`paseo.service` user unit with an explicit Node path and the agents' PATH. It
-publishes one unused tailnet-only Serve port and refuses a port that another
-route already uses.
+`paseo.service` user unit with an explicit Node path and the agents' PATH.
+
+New servers use SSH by default. Paseo Desktop's **Remote SSH** host type
+connects through the system SSH client to the daemon's loopback port. Publish a
+tailnet-only HTTPS route when a phone or browser needs direct access. The
+helper picks an unused Serve port and refuses a port another route already
+uses. Before switching an existing server to SSH-only, check which clients use
+its HTTPS route. The helper removes Serve routes to that daemon port in
+SSH-only mode. [Paseo SSH connectivity](https://paseo.sh/docs/connectivity#ssh)
 
 `paseo daemon set-password` needs a terminal, and `daemon config set` refuses
 the password key. The helper therefore generates the password on the operator
@@ -334,12 +340,27 @@ host and hashes it with the package's `hashDaemonPassword`. It writes only the
 hash through the package's persisted-config API. The plaintext stays in a mode
 600 file on the operator host; the server never receives it.
 
-Verification covers HTTPS health, rejection without a password and acceptance
-with the stored one. The WebSocket returns 503 until daemon bootstrap
-finishes, so retry briefly before treating it as a failure. Run one minimal
-agent turn to prove the agent CLI starts and is authenticated. A provider
-usage-limit error still proves the transport but blocks acceptance.
+Verification covers rejection without a password and acceptance with the
+stored one over the selected transport. Check HTTPS health when a route is
+published. The WebSocket returns 503 until daemon bootstrap finishes, so retry
+briefly before treating it as a failure. Run one minimal agent turn to prove
+the agent CLI starts and is authenticated. A provider usage-limit error still
+proves the transport but blocks acceptance.
 
-To link the Mac, copy the password from the operator host straight to the Mac
-clipboard over SSH and add a **Direct connection** with SSL on and the Serve
-port. Clear the clipboard afterwards.
+To link the Mac, the helper:
+
+1. Creates one dedicated Paseo key on the Mac.
+2. Authorizes it on the server as
+   `restrict,port-forwarding,permitopen="127.0.0.1:<daemon port>",command="/bin/false"`.
+   The forced command refuses shell sessions and `permitopen` limits local
+   TCP forwarding to the daemon. Check the server's forwarding policy
+   separately when remote forwarding must be disallowed. [OpenSSH key options](https://man.openbsd.org/sshd.8#permitopen)
+3. Pins the server's host key and adds a `paseo-<server>` alias to the Mac's
+   SSH config.
+4. Tests the tunnel and the shell refusal from the Mac.
+5. Registers a **Remote SSH** connection to `paseo-<server>` with the daemon
+   port and confirms the app connects through the tunnel.
+
+For manual registration, open **Settings → Add host → Remote SSH** in Paseo
+Desktop. Enter `ssh://paseo-<server>?daemonPort=<daemon-port>` and supply the
+daemon password in the app. Verify that the host connects and opens a workspace.

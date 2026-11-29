@@ -102,7 +102,7 @@ Firefox. Do not follow these parts:
 
 ### Extension UI review: `chrome-extension-ui`
 
-[`chrome-extension-ui`](https://github.com/pproenca/dot-skills/blob/e896b4a746433a88ade6cc0f21d0fcc6c73dfa94/skills/.experimental/chrome-extension-ui/SKILL.md) <!-- renovate: source-ref=master -->
+[`chrome-extension-ui`](https://github.com/pproenca/dot-skills/blob/cf93c57cac89d6fc3e4194686000411567f5caf3/skills/.experimental/chrome-extension-ui/SKILL.md) <!-- renovate: source-ref=master -->
 in `pproenca/dot-skills`, MIT. Listing sites name it `chrome-extensions-ux-ui-best-practices`;
 the source lives under `.experimental/`. It is a personal collection: its `metadata.json` says
 "Chrome Extensions Community", which is not an organization behind it.

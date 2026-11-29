@@ -34,6 +34,19 @@ list to see what the target gets. The public example is
   Argo CD as a separate post-deploy application. Set the self-management
   Application's repository, revision and path to the intended target overlay.
 
+## Select applications from a group
+
+For a group such as `post-deploy/`, give each deployable application a directory
+under `post-deploy/base/`. Point the Argo CD Application for each target at its
+group overlay, such as `post-deploy/overlays/<target>/`.
+
+In that overlay's `resources`, list only the applications the target needs.
+Point to the application directory when it has one shared `kustomization.yaml`.
+When the application has its own `base/` and `overlays/`, point to the overlay
+for that target. Two targets can select different subsets of the same group
+and reuse the same entries wherever their needs match. Use a shared entry point
+to bundle resources that always deploy together.
+
 ## Where I put a change
 
 | Change | Put it here |

@@ -326,12 +326,13 @@ The helper repeats the first-server layout under
 It binds the daemon to loopback, disables the relay and plugins, and installs a
 `paseo.service` user unit with an explicit Node path and the agents' PATH.
 
-By default a server is SSH-only: the helper creates no Tailscale Serve route
-and removes any route that proxies to the daemon port. Clients reach the daemon
-through the app's **Remote SSH** host type, which runs the system `ssh` with
-`-W 127.0.0.1:<daemon port>` and needs no remote shell. Publish an HTTPS route
-only when a phone or browser must reach that server; the helper then picks one
-unused tailnet-only Serve port and refuses a port another route already uses.
+New servers use SSH by default. Paseo Desktop's **Remote SSH** host type
+connects through the system SSH client to the daemon's loopback port. Publish a
+tailnet-only HTTPS route when a phone or browser needs direct access. The
+helper picks an unused Serve port and refuses a port another route already
+uses. Before switching an existing server to SSH-only, check which clients use
+its HTTPS route. The helper removes Serve routes to that daemon port in
+SSH-only mode. [Paseo SSH connectivity](https://paseo.sh/docs/connectivity#ssh)
 
 `paseo daemon set-password` needs a terminal, and `daemon config set` refuses
 the password key. The helper therefore generates the password on the operator
@@ -340,31 +341,26 @@ hash through the package's persisted-config API. The plaintext stays in a mode
 600 file on the operator host; the server never receives it.
 
 Verification covers rejection without a password and acceptance with the
-stored one over the server's transport, plus HTTPS health when published. The WebSocket returns 503 until daemon bootstrap
-finishes, so retry briefly before treating it as a failure. Run one minimal
-agent turn to prove the agent CLI starts and is authenticated. A provider
-usage-limit error still proves the transport but blocks acceptance.
+stored one over the selected transport. Check HTTPS health when a route is
+published. The WebSocket returns 503 until daemon bootstrap finishes, so retry
+briefly before treating it as a failure. Run one minimal agent turn to prove
+the agent CLI starts and is authenticated. A provider usage-limit error still
+proves the transport but blocks acceptance.
 
 To link the Mac, the helper:
 
 1. Creates one dedicated Paseo key on the Mac.
 2. Authorizes it on the server as
    `restrict,port-forwarding,permitopen="127.0.0.1:<daemon port>",command="/bin/false"`.
-   The key can then open only the daemon port; shell access and any other
-   forward are refused. `restrict` alone still permits commands, so keep the
-   forced command.
+   The forced command refuses shell sessions and `permitopen` limits local
+   TCP forwarding to the daemon. Check the server's forwarding policy
+   separately when remote forwarding must be disallowed. [OpenSSH key options](https://man.openbsd.org/sshd.8#permitopen)
 3. Pins the server's host key and adds a `paseo-<server>` alias to the Mac's
    SSH config.
 4. Tests the tunnel and the shell refusal from the Mac.
-5. Adds the host to the desktop app's own host registry: label, a **Remote
-   SSH** connection to `paseo-<server>` with the daemon port, and the daemon
-   password.
+5. Registers a **Remote SSH** connection to `paseo-<server>` with the daemon
+   port and confirms the app connects through the tunnel.
 
-Pairing links and QR codes are relay-only, so the helper cannot add the host
-that way. Instead it restarts the app once with a temporary loopback DevTools
-port. It then upserts the entry in the app's local storage, reloads the app
-and confirms that the entry passed the app's strict schema check. The app drops
-the whole registry when any entry fails that check, so the helper backs up the
-previous registry and restores it on failure. The helper then relaunches the
-app without the debug port and succeeds only after the app has opened its
-`ssh -W` tunnel. The daemon password still applies through the tunnel.
+For manual registration, open **Settings → Add host → Remote SSH** in Paseo
+Desktop. Enter `ssh://paseo-<server>?daemonPort=<daemon-port>` and supply the
+daemon password in the app. Verify that the host connects and opens a workspace.

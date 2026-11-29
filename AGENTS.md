@@ -12,6 +12,8 @@ pointers here, not copies of these instructions.
    loads with the [write for agents guide](guides/write-for-agents.md).
    Read [testing](conventions/testing.md) before diagnosing a failure, writing or
    changing a test, or claiming that a run proves a change.
+   Read [test strategy](conventions/test-strategy.md) before writing, moving, removing or reviewing
+   a test, or when a suite is slow or flaky.
    For user-facing interface work in any stack, read and apply the
    [frontend design skill guide](guides/use-frontend-design-skills.md), including its rendered
    mobile/desktop verification and interface-review procedure. Give new or restyled interfaces
@@ -23,6 +25,10 @@ pointers here, not copies of these instructions.
    [React](conventions/react.md) for React work, including specification and review.
    Read [HTTP API](conventions/http-api.md) when designing or changing an HTTP API.
    Read [PHP](conventions/php.md) for PHP work, including specification and review.
+   Read [Terraform and OpenTofu](conventions/terraform-opentofu.md)
+   before specifying, writing, reviewing or checking Terraform or OpenTofu code.
+   Read [Ansible](conventions/ansible.md) before specifying, writing, reviewing or checking
+   Ansible content.
    Read [GitHub Actions](conventions/github-actions.md) before writing or changing an action or a
    workflow, including specification and review.
    For every browser frontend, including plain JavaScript and VitePress, read the

@@ -13,7 +13,10 @@ Agents read [AGENTS.md](AGENTS.md). Humans and agents use these task routes:
 | Change code or scripts | [Coding](conventions/coding.md) |
 | Write Go | [Go](conventions/go.md) |
 | Specify, write or review PHP | [PHP](conventions/php.md) |
+| Specify, write, review or check Terraform or OpenTofu | [Terraform and OpenTofu](conventions/terraform-opentofu.md) |
+| Specify, write, review or check Ansible | [Ansible](conventions/ansible.md) |
 | Diagnose a failure, write or change tests, or judge whether a run proves a change | [Testing](conventions/testing.md) |
+| Decide which layer a test belongs in, review a test's value, or handle a slow or flaky suite | [Test strategy](conventions/test-strategy.md): layers by resources, one proof per behaviour, budgets, quarantine and evidence-based removal |
 | Design or change an HTTP API | [HTTP API](conventions/http-api.md): API first, status codes for failed writes and timestamps |
 | Write TypeScript | [TypeScript](conventions/typescript.md) |
 | Build, test or review any browser frontend, including plain JavaScript and VitePress | [Frontend testing](conventions/frontend-testing.md): owned fixtures, browser scenarios and responsive visual verification |
@@ -29,8 +32,9 @@ Agents read [AGENTS.md](AGENTS.md). Humans and agents use these task routes:
 | Deploy a static site to Cloudflare from a pipeline | [Cloudflare static sites](conventions/cloudflare-static-sites.md) and the [complete pipeline example](examples/cloudflare-static/README.md) |
 | Run iOS checks or use a private hosted Mac with Codemagic | [Remote macOS development with Codemagic (draft)](conventions/codemagic-remote-macos.md) |
 | Set up Dependabot alerts, secret scanning, CodeQL or Scorecard | [Repository security](conventions/repository-security.md) |
+| Choose hosting, service exposure or domain names | [Hosting and domains](knowledge/hosting-and-domains.md) |
 | Bootstrap a new Go application | [Bootstrap a Go project](guides/bootstrap-go-project.md) |
-| Host a Claude Code Remote Control bridge | [Claude Code Remote Control hosts](knowledge/claude-remote-control-hosts.md) |
+| Host a Claude Code Remote Control bridge, or let its sessions use the host's browser | [Claude Code Remote Control hosts](knowledge/claude-remote-control-hosts.md) |
 | Apply these conventions to an existing repo | [Onboard a repository](guides/onboard-a-repository.md) |
 | Evaluate one chat client for remote coding agents | [Remote coding-agent interfaces](knowledge/remote-coding-agents.md) and the [pilot guide](guides/pilot-remote-coding-agents.md) |
 | Write or reorganize documentation | [Documentation](conventions/documentation.md) and [humanize prose](guides/humanize-prose.md) |

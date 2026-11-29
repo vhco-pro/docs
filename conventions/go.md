@@ -41,6 +41,12 @@ Prefer the standard library. Use `net/http`, `http.ServeMux`, and
 `net/http/httptest` when suitable. Add a dependency for a concrete need, not a
 default architecture. Put test, vet, and lint gates before publication in CI.
 
+Run `govulncheck ./...` from each affected Go module for known vulnerabilities
+in callable code. Use the build tags and platform of the artifact when they
+change which code is compiled. Pin the scanner through the repository's
+[tool update policy](delivery.md#pinning-and-updates) and run it through the
+existing local or hosted checks for that repository.
+
 ## Runtime contracts
 
 Use `log/slog` with structured JSON logs in production. Pass context through

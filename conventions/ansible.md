@@ -34,9 +34,12 @@ parameters or behavior.
   settings in inventory.
 - **Describe desired state.** Prefer modules that manage resources idempotently. Send
   service restarts through handlers. For a command with no suitable module, give it
-  explicit change and failure semantics. Elevate privileges only for tasks that need
-  them. Use `no_log` on secret-bearing tasks, keep secret values out of task names and
-  diagnostics, and use fixture inventory and credentials for checks.
+  explicit change and failure semantics. Use `creates` or `removes` when a file reliably
+  tells you whether the command needs to run. Otherwise derive `changed_when` from a
+  registered result. Use `changed_when: false` for commands that only read state.
+  Elevate privileges only for tasks that need them. Use `no_log` on secret-bearing
+  tasks, keep secret values out of task names and diagnostics, and use fixture inventory
+  and credentials for checks.
 - **Lint playbooks and roles.** Run ansible-lint with the `production` profile for new
   content. Existing code can adopt it by affected path with a recorded baseline and
   narrowly justified exceptions. Keep lint's syntax check enabled. Supply the inventory,

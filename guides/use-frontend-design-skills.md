@@ -15,9 +15,9 @@ and [TypeScript](../conventions/typescript.md) conventions.
 Read the relevant pinned upstream skill before using it. These references make the procedure
 available to any agent host; they do not install a plugin or run its tooling.
 
-New or restyled interfaces use [VH Midnight](vh-midnight.md) by default: a deep blue
-gradient, pale text and restrained translucent surfaces. Keep a product's established identity
-instead, or follow the owner's brief when it asks for another look.
+Use the [VH & Co product landing theme](vh-product-landing.md) for new product
+landing pages. Other new or restyled interfaces use [VH Midnight](vh-midnight.md)
+by default. Follow the product's established identity and the owner's brief.
 
 Browser extension work also follows the [browser extension design guide](browser-extension-design.md):
 its platform sources, pinned extension skills and measured popup conventions.

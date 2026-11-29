@@ -9,7 +9,8 @@ Agents read [AGENTS.md](AGENTS.md). Humans and agents use these task routes:
 
 | Task | Read |
 | --- | --- |
-| Choose the look of a new or restyled user-facing interface | [VH Midnight](guides/vh-midnight.md): the default style unless the product has its own identity |
+| Design a product landing page | [VH & Co product landing theme](guides/vh-product-landing.md) |
+| Choose the look of another new or restyled user-facing interface | [VH Midnight](guides/vh-midnight.md) |
 | Change code or scripts | [Coding](conventions/coding.md) |
 | Write or check a shell script | [Bash and shell scripts](conventions/bash.md) |
 | Write Go | [Go](conventions/go.md) |

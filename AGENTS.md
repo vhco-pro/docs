@@ -16,9 +16,10 @@ pointers here, not copies of these instructions.
    a test, or when a suite is slow or flaky.
    For user-facing interface work in any stack, read and apply the
    [frontend design skill guide](guides/use-frontend-design-skills.md), including its rendered
-   mobile/desktop verification and interface-review procedure. Give new or restyled interfaces
-   the [VH Midnight](guides/vh-midnight.md) style unless the product already has its own
-   identity or the owner asks for another look.
+   mobile/desktop verification and interface-review procedure. Use the
+   [VH & Co product landing theme](guides/vh-product-landing.md) for new product landing pages
+   and [VH Midnight](guides/vh-midnight.md) for other new or restyled interfaces.
+   Follow the product's established identity and the owner's brief.
    Before designing or building a browser extension, also read the
    [browser extension design guide](guides/browser-extension-design.md).
    Read [TypeScript](conventions/typescript.md) for TypeScript and

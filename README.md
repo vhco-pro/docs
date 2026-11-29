@@ -11,7 +11,9 @@ Agents read [AGENTS.md](AGENTS.md). Humans and agents use these task routes:
 | --- | --- |
 | Choose the look of a new or restyled user-facing interface | [VH Midnight](guides/vh-midnight.md): the default style unless the product has its own identity |
 | Change code or scripts | [Coding](conventions/coding.md) |
+| Write or check a shell script | [Bash and shell scripts](conventions/bash.md) |
 | Write Go | [Go](conventions/go.md) |
+| Build, test or review Swift code | [Swift](conventions/swift.md) |
 | Specify, write or review PHP | [PHP](conventions/php.md) |
 | Specify, write, review or check Terraform or OpenTofu | [Terraform and OpenTofu](conventions/terraform-opentofu.md) |
 | Specify, write, review or check Ansible | [Ansible](conventions/ansible.md) |

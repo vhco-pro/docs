@@ -56,6 +56,19 @@ local CI command ([CI by repository visibility](delivery.md#ci-by-repository-vis
 the [PHP checks](php.md#security-checks) where applicable. Record the chosen tools, rules, coverage and
 findings. Their command-line results remain usable when GitHub-hosted alert ingestion is unavailable.
 
+## Secret scan coverage
+
+Record what each check scanned. A local hook can inspect staged changes. A pull
+request check can inspect the outgoing commits, including a secret introduced
+and removed before the final commit. Use a separate history scan when reviewing
+the repository's reachable history. Name the refs or file set in the result.
+
+Use the repository's existing scanner, such as Gitleaks, for the chosen scope.
+Verify that its pinned version detects a synthetic secret in that scope and
+reports a clean fixture as clean. A missing base ref, incomplete checkout or
+scanner error leaves coverage incomplete. Redact secret values from logs and
+reports. Scope allowlists to verified false positives with a recorded reason.
+
 ## Updaters and alerts
 
 One updater owns each ecosystem in a repository: the managed Renovate App or Dependabot, as

@@ -112,6 +112,19 @@ Keep generated files and downloaded tools under a temporary or cache directory.
 Do not overwrite the caller's config or change the checkout's ownership. Runtime
 secrets stay in approved secret stores and never enter code, logs, or documents.
 
+### Update owned configuration safely
+
+When setup owns a configuration file, read its current state and write the
+complete update to a temporary file in the same directory. Preserve the existing
+permissions or set the required permissions before publishing a new file. Check
+the write and close, then replace the destination atomically. Clean up the
+temporary file if an error prevents replacement.
+
+If two writers can update the same file, protect the whole read and update with
+the project's locking mechanism. Test an interrupted update and a second run.
+Verify that the old config stays readable until replacement and that rerunning
+setup preserves the intended settings without adding duplicates.
+
 ## Tests and changes
 
 Test observable behavior and important failure paths. Prefer tests of the actual

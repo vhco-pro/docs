@@ -39,6 +39,9 @@ the strongest colour on the screen while the reader can still find a fact by its
 Do not give an icon the colour of a status shown next to it, or it reads as a second status. The
 icon colour helps scanning; the label still says what the fact is.
 
+When an icon represents a GitHub state, its colour follows that state. See [Compact metadata
+and status icons](../guides/vh-midnight.md#compact-metadata-and-status-icons) for the mapping.
+
 ## Identity colour is allowed
 
 Colour that tells the reader where they are, or which product or tool they are looking at, is a

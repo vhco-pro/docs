@@ -88,6 +88,20 @@ Code uses a quiet blue surface, readable text and actual line breaks. Dense desk
 must adapt to readable field definitions or inspection views on phones. Keep long identifiers
 and program lines accessible without page-wide scrolling or truncation.
 
+### Compact metadata and status icons
+
+Use an icon in place of a repeated label when the icon is familiar in context. In an agent
+session row, put the harness icon beside the host name, such as `fedora-43`. Use a clock
+icon beside the local time and a short date, such as `23:05 · 28 Nov`. Reveal the full timestamp
+on hover and keyboard focus.
+Give the icons accessible names and keep unique values such as the host and issue number as text.
+
+Put the GitHub state icon beside the issue or pull request number. Open is green, merged
+pull requests and completed issues are purple, pull requests closed without merging are red,
+and drafts and unavailable states are neutral. Use the matching icon shape and an accessible
+state label. Show the state reported by GitHub and keep it separate from the agent session's state.
+[GitHub Primer state labels](https://primer.github.io/design/components/state-label/)
+
 ## Theme behavior and review
 
 When a product offers light and dark modes, preserve its light identity. Follow the OS colour

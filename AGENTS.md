@@ -25,6 +25,9 @@ pointers here, not copies of these instructions.
    [React](conventions/react.md) for React work, including specification and review.
    Read [HTTP API](conventions/http-api.md) when designing or changing an HTTP API.
    Read [PHP](conventions/php.md) for PHP work, including specification and review.
+   Read [Swift](conventions/swift.md) before building, testing or reviewing Swift code.
+   Read [Bash and shell scripts](conventions/bash.md) before writing or checking shell scripts.
+   Read [repository security](conventions/repository-security.md) before changing a secret scan or its coverage.
    Read [Terraform and OpenTofu](conventions/terraform-opentofu.md)
    before specifying, writing, reviewing or checking Terraform or OpenTofu code.
    Read [Ansible](conventions/ansible.md) before specifying, writing, reviewing or checking

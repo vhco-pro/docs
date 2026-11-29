@@ -51,7 +51,9 @@ verify examples borrowed from Terraform against the selected OpenTofu version.
   and input refusals. Use Go integration tests when a behavior needs an actual provider
   or cross-system proof. Keep defaults and outputs documented. Generate module references
   with `terraform-docs` when the module already depends on generated input/output docs or
-  has enough of a public interface to warrant it.
+  has enough of a public interface to warrant it. When a module commits a generated README
+  block, regenerate it in a temporary copy using the pinned tool and compare the block in the
+  read-only check. Report drift and leave the README update to the existing generation command.
 - **Review reusable module changes against the base revision.** Check input and output
   compatibility, changed defaults, resource address moves, and version floors. Inspect affected
   callers and examples, and record any behavior the checks could not verify. The [modules.tf reviewer](https://github.com/modulestf/modulestf/blob/fd0b81bd6d5f8f3983b7c5bba354b76591cfd84b/.agents/skills/terraform-module-reviewer/SKILL.md) <!-- renovate: source-ref=master -->

@@ -32,6 +32,8 @@ Write the test for a behaviour at the lowest layer that can prove it. A higher l
 behaviour only for the part the lower layer cannot reach: a real client, a real engine, a production
 image, an upgrade or a browser journey. State that part in the higher test's name or comment.
 
+- Name the test for the condition and the expected behaviour, using the repository's naming style.
+  `TestBootstrap_SecondRunKeepsExistingConfig` describes what the test should prove.
 - When a higher-layer test finds a defect that no lower test caught, add the lower test that
   reproduces it, then keep the higher test only if it still proves something the lower one does not.
 - Test a behaviour through the public interface its users call, so a refactor that keeps the

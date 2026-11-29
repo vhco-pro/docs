@@ -109,7 +109,11 @@ target's configuration filled in.
    version and build options. For `helmCharts`, the renderer needs Helm and
    `--enable-helm`. Configure the same option in Argo CD where it renders the
    overlay.
-3. Review the rendered diff for the intended objects, namespaces and settings.
+3. Where the repository uses schema checks, validate the rendered YAML with
+   pinned Kubeconform in strict mode against the target Kubernetes version.
+   Supply schemas for the custom resource versions the overlay uses. Report
+   each kind and version skipped for lack of a schema.
+4. Review the rendered diff for the intended objects, namespaces and settings.
    Check for unexpected removals before a change reaches an Application with
    pruning enabled. A render verifies composition. Sync and cluster health need
    evidence from the destination.

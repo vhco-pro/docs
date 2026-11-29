@@ -11,8 +11,7 @@ status: active
 
 - `cmd/<name>/main.go` is the entry point and contains wiring, not domain logic.
 - `internal/<package>/` contains implementation that other modules must not import.
-- Keep tests beside the implementation as `*_test.go`; use table-driven cases and
-  `t.Run` where several inputs exercise the same behavior.
+- Keep tests beside the implementation as `*_test.go`.
 - Commit `go.mod` and any generated `go.sum`. Do not invent an empty checksum file.
 - Anchor binary ignores to the repository root: `/<name>`, not `<name>`. The latter
   can accidentally ignore `cmd/<name>/` while library-only builds still pass.
@@ -21,6 +20,14 @@ The Go compiler enforces the `internal/` import boundary. Keep the Go version,
 any `toolchain` directive, local tooling, and CI compatible. Resolve an actual
 supported stable release when bootstrapping; do not copy a stale version from
 this documentation.
+
+## Tests
+
+Use table-driven cases and `t.Run` where several inputs exercise the same behavior. Put a package's
+expensive shared setup, such as migrating a schema or starting a server, in `TestMain` or behind a
+`sync.Once` fixture, so it runs once per package as [test strategy](test-strategy.md#shared-setup-runs-once)
+requires. A test function creates only its own rows or resources. Run evidence with `-count=1`, as
+[testing](testing.md#read-the-evidence) requires.
 
 ## Standard toolchain
 
@@ -34,6 +41,12 @@ Prefer the standard library. Use `net/http`, `http.ServeMux`, and
 `net/http/httptest` when suitable. Add a dependency for a concrete need, not a
 default architecture. Put test, vet, and lint gates before publication in CI.
 
+Run `govulncheck ./...` from each affected Go module for known vulnerabilities
+in callable code. Use the build tags and platform of the artifact when they
+change which code is compiled. Pin the scanner through the repository's
+[tool update policy](delivery.md#pinning-and-updates) and run it through the
+existing local or hosted checks for that repository.
+
 ## Runtime contracts
 
 Use `log/slog` with structured JSON logs in production. Pass context through
@@ -44,7 +57,10 @@ crossing a service boundary as UTC.
 Configuration comes from environment variables or a thin typed loader. Validate
 required values at startup and keep secrets out of error messages and logs.
 Wrap errors with useful context while preserving the cause; do not log and
-return the same error at every layer.
+return the same error at every layer. Write the context as a gerund phrase with no prefix:
+`fmt.Errorf("getting object %q: %w", key, err)`. Wrapping concatenates, so a `failed to` prefix at
+every level produces `failed to read log: failed to get object: ...`. Change existing messages on lines
+you touch rather than in a sweep.
 
 ## Binaries and containers
 

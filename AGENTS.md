@@ -8,10 +8,38 @@ pointers here, not copies of these instructions.
    [documentation](conventions/documentation.md) before writing documents. Edit all prose a reader
    will see, including commit messages and PR and issue bodies, with the
    [humanize prose guide](guides/humanize-prose.md).
+   Write skills, agent entry points, reviewer prompts and references an agent
+   loads with the [write for agents guide](guides/write-for-agents.md).
+   Read [testing](conventions/testing.md) before diagnosing a failure, writing or
+   changing a test, or claiming that a run proves a change.
+   Read [test strategy](conventions/test-strategy.md) before writing, moving, removing or reviewing
+   a test, or when a suite is slow or flaky.
+   For user-facing interface work in any stack, read and apply the
+   [frontend design skill guide](guides/use-frontend-design-skills.md), including its rendered
+   mobile/desktop verification and interface-review procedure. Use the
+   [VH & Co product landing theme](guides/vh-product-landing.md) for new product landing pages
+   and [VH Midnight](guides/vh-midnight.md) for other new or restyled interfaces.
+   Follow the product's established identity and the owner's brief.
+   Before designing or building a browser extension, also read the
+   [browser extension design guide](guides/browser-extension-design.md).
    Read [TypeScript](conventions/typescript.md) for TypeScript and
    [React](conventions/react.md) for React work, including specification and review.
+   Read [HTTP API](conventions/http-api.md) when designing or changing an HTTP API.
+   Read [PHP](conventions/php.md) for PHP work, including specification and review.
+   Read [Swift](conventions/swift.md) before building, testing or reviewing Swift code.
+   Read [Bash and shell scripts](conventions/bash.md) before writing or checking shell scripts.
+   Read [repository security](conventions/repository-security.md) before changing a secret scan or its coverage.
+   Read [Terraform and OpenTofu](conventions/terraform-opentofu.md)
+   before specifying, writing, reviewing or checking Terraform or OpenTofu code.
+   Read [Ansible](conventions/ansible.md) before specifying, writing, reviewing or checking
+   Ansible content.
+   Read [Kustomize](conventions/kustomize.md) before designing, changing or reviewing
+   Kustomize layouts and Argo CD overlays.
+   Read [GitHub Actions](conventions/github-actions.md) before writing or changing an action or a
+   workflow, including specification and review.
    For every browser frontend, including plain JavaScript and VitePress, read the
-   required [frontend testing standard](conventions/frontend-testing.md).
+   required [frontend testing standard](conventions/frontend-testing.md) and the
+   [interface colour guideline](conventions/interface-colour.md).
    For command-line output or terminal interaction, read
    the required [terminal output standard](conventions/terminal-output.md).
 3. For a new Go application, follow the

@@ -46,6 +46,7 @@ For Go, also read conventions/go.md; for images, conventions/containers.md;
 for CI and releases, conventions/delivery.md and knowledge/shared-delivery.md.
 For TypeScript, read conventions/typescript.md; for React, also read conventions/react.md,
 including when specifying or reviewing those parts of a feature.
+For PHP, read conventions/php.md, including when specifying or reviewing a PHP feature.
 When onboarding or bootstrapping, read the matching guides/ page.
 
 Load only the relevant documents. If they are inaccessible, report it and stop.
@@ -69,6 +70,15 @@ Read [AGENTS.md](../AGENTS.md). It is the canonical instruction entry point.
 For Claude, add `CLAUDE.md` containing `@AGENTS.md`. These are thin harness
 bridges, not duplicated conventions. Other agents use the root file explicitly;
 do not assume every tool follows external links without being instructed.
+
+## Choose where CI runs
+
+Check the visibility with `gh repo view OWNER/NAME --json visibility`. A public
+repository keeps its hosted CI. A private repository runs its CI locally, through
+one read-only command and a committed pre-commit hook, and its check workflows
+become manual
+([CI by repository visibility](../conventions/delivery.md#ci-by-repository-visibility)).
+Name the command and the hook setup under local commands.
 
 ## Turn on automatic branch deletion
 
@@ -123,6 +133,11 @@ Check the dependency graph under Settings, Advanced Security. CodeQL and Scoreca
 are workflow files in a public repository, added in a reviewed change like any other
 workflow. These settings need admin rights.
 
+Include private vulnerability reporting in the vh-adlc security settings
+check. When the repository is eligible and its committed maintenance settings
+authorize apply mode, vh-adlc enables reporting if it is off and reads the
+setting back. Record any repository that could not be verified.
+
 ## Public project presentation
 
 For a public open-source repository, offer the
@@ -141,6 +156,8 @@ when preparing or reviewing its README.
    or that the owner chose to leave it off.
 6. Confirm the security features match the repository's visibility, or that the
    owner chose otherwise.
+7. In a private repository, confirm the check workflows trigger only on
+   `workflow_dispatch` and that the pre-commit hook runs the local CI command.
 
 Update the docs pin when relevant conventions change. Do not copy the central
 pages into every consumer. Tools resolve only explicit full-SHA pins; there is no

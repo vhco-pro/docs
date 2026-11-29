@@ -38,7 +38,8 @@ as the header. The banner is optional. A project logo or a plain text heading
 can also suit the repository.
 
 Use the shared colour palette with the project's name and relevant artwork so
-each project has its own identity. Show a preview before adopting the banner.
+each project has its own identity. Interfaces use [VH Midnight](../guides/vh-midnight.md)
+instead. Show a preview before adopting the banner.
 Keep tags optional and preserve existing README content when changing the header.
 
 Use `readme-assets-gen` when available and keep its project config with the
@@ -56,6 +57,13 @@ the repository's analysis or feature document with its evidence. An issue states
 the work in a few lines and links that document; do not paste the reasoning into
 issue comments, where it cannot be reviewed or kept current.
 
+Every document that records a finding or plans work has a tracking issue for its follow-up: a feature
+document, an analysis or root cause, a bug report, an audit, and a survey whose verdict implies work. A
+"not now" verdict gets one too, so the decision is found again instead of re-argued. Write the document
+first, file the issue as a short summary with the document's link, then record the issue's full URL in
+the document's `issue` frontmatter field. One issue per document. `issue: null` marks work deliberately
+kept local; never invent a link.
+
 ## Metadata and placement
 
 Repositories adopting change-based documentation checks follow
@@ -72,7 +80,9 @@ Types are `principle`, `guideline`, `standard`, `decision`, `guide`, or
 Decision statuses are `proposed`, `accepted`, `superseded`, or `deprecated`.
 A superseded decision points to its replacement with `superseded_by`.
 
-No mandatory team-owner, author list, review date, catalog, or pack metadata.
+These pages carry no mandatory team-owner, author list, review date, catalog, or pack metadata. A
+consuming repository may add fields its own tooling reads, such as an author credit its docs viewer
+renders.
 Filenames are stable kebab-case. Decisions use one flat `NNNN-title.md` sequence;
 create a record only for a real choice with consequences across repositories.
 Do not create a record for every ordinary implementation change.
@@ -93,6 +103,14 @@ Use relative links inside this repo and verified public URLs outside it. Read
 code at the selected ref before describing behavior. An unreachable source is
 an unknown, not an empty source. Keep current version readings in configuration
 or a dated measurement, not normative prose that goes stale after the next merge.
+
+Refer to an issue, pull request, commit, release or workflow run by its full
+URL, such as `https://github.com/OWNER/REPO/pull/8`, never as a bare `#8` or
+`OWNER/REPO#8`. This holds in documents, commit messages, PR and issue bodies
+and every report to the owner, including chat replies: a bare reference is
+only a link where GitHub renders it. Closing keywords accept the URL too, as
+in `Closes https://github.com/OWNER/REPO/issues/42`. Quoted text stays as
+written, such as a stored review record.
 
 Create folders only when they have content. Split a long page when a section
 has an independent reader or task; do not require a folder around every topic.

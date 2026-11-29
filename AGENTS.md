@@ -29,6 +29,8 @@ pointers here, not copies of these instructions.
    before specifying, writing, reviewing or checking Terraform or OpenTofu code.
    Read [Ansible](conventions/ansible.md) before specifying, writing, reviewing or checking
    Ansible content.
+   Read [Kustomize](conventions/kustomize.md) before designing, changing or reviewing
+   Kustomize layouts and Argo CD overlays.
    Read [GitHub Actions](conventions/github-actions.md) before writing or changing an action or a
    workflow, including specification and review.
    For every browser frontend, including plain JavaScript and VitePress, read the

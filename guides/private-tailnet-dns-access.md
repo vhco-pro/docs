@@ -11,11 +11,11 @@ A connected Tailscale device may still lack access to a restricted nameserver. A
 browser name-resolution error tells you the lookup failed. Check the device
 resolver and the application separately before changing access.
 
-With per-device access rules, each device that needs private DNS must be admitted
-once. Joining the tailnet delivers the split-DNS route. The tailnet grant,
-firewall rules and resolver ACL determine which devices can send queries through
-it. On the client, keep **Use Tailscale DNS settings** enabled. Apply device
-admissions in the deployment repository and on the resolver side.
+With per-device access rules, admit each device that needs private DNS. Clients
+receive the configured split-DNS route when **Use Tailscale DNS settings** is
+enabled. The tailnet grant, firewall rules and resolver ACL determine which
+devices can send queries through it. Apply approvals through the deployment
+repository and the systems it manages.
 
 ## Check a new device
 
@@ -43,12 +43,12 @@ reports a DNS error, open a fresh tab and check the browser separately.
    hostname.
 3. If the device is excluded, get approval for its identity and the exact
    access it needs. Use the normal authenticated provider console or an
-   authorized, scoped API credential. Retain a protected current snapshot and
+   authorized, scoped API credential. Record the current policy revision and
    compare it again before writing.
 4. Grant the exact device access to UDP and TCP port 53 on the intended
    resolver. Match the same source addresses in the resolver ACL and any
-   intervening firewall. Keep existing deny rules, router administration, and
-   the application's own permissions in place. If HTTPS also fails, assess
+   intervening firewall. Preserve firewall restrictions and existing boundaries
+   for router administration and application access. If HTTPS also fails, assess
    and approve that access separately. Keep hostnames private and retain the
    existing split-DNS route.
 5. Keep the device-specific change and its rollback procedure in the deployment

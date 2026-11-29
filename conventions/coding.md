@@ -13,6 +13,13 @@ Make the smallest change that satisfies the request. Reuse the repository's
 libraries and helpers before adding another abstraction or dependency. Preserve
 unrelated work and public interfaces unless the task requires a change.
 
+Treat an added host, service, credential store or orchestration step as a dependency
+decision too. Establish why the outcome needs it and whether an existing component
+can own the operation. Check first installation and recovery when management,
+networking or secret services are unavailable. Keep a usable bootstrap path for
+the platform that normally performs the automation. Record consequential choices
+in the feature's Design and verify them during review.
+
 Workflows orchestrate. Substantial logic lives in `scripts/`, not YAML `run`
 blocks: a `run` block longer than about 5 to 10 lines moves into a script. A
 command invoking a script, setting up a standard tool, or checking a single
@@ -112,12 +119,26 @@ Keep generated files and downloaded tools under a temporary or cache directory.
 Do not overwrite the caller's config or change the checkout's ownership. Runtime
 secrets stay in approved secret stores and never enter code, logs, or documents.
 
+### Update owned configuration safely
+
+When setup owns a configuration file, read its current state and write the
+complete update to a temporary file in the same directory. Preserve the existing
+permissions or set the required permissions before publishing a new file. Check
+the write and close, then replace the destination atomically. Clean up the
+temporary file if an error prevents replacement.
+
+If two writers can update the same file, protect the whole read and update with
+the project's locking mechanism. Test an interrupted update and a second run.
+Verify that the old config stays readable until replacement and that rerunning
+setup preserves the intended settings without adding duplicates.
+
 ## Tests and changes
 
 Test observable behavior and important failure paths. Prefer tests of the actual
 script or action over a second implementation of its logic. Keep CI integration
 checks for contracts that only the runner can prove, such as reusable workflow
-access and action outputs. Do not add tests just to raise a count.
+access and action outputs. Do not add tests just to raise a count; [test strategy](test-strategy.md)
+decides which layer proves a behaviour and when a test earns its place.
 [Testing](testing.md) covers diagnosing a failure, proving a test catches its
 defect, and reading a run's evidence.
 

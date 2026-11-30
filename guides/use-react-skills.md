@@ -13,7 +13,7 @@ sources, not copies distributed by this repository.
 
 ## Research React behavior
 
-The [react-expert research skill](https://github.com/reactjs/react.dev/blob/ae5e48074d4f73f1e349eda2a66841f9a959023e/.claude/skills/react-expert/SKILL.md) <!-- renovate: source-ref=main -->
+The [react-expert research skill](https://github.com/reactjs/react.dev/blob/15653c0f9b95d6c4845e614e5bcc94c7ee2128f6/.claude/skills/react-expert/SKILL.md) <!-- renovate: source-ref=main -->
 lives in React's documentation repository. Use it when an API's lifecycle, guarantees, or edge cases are
 uncertain. It is a documentation-research workflow, not a general application coding standard.
 

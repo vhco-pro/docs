@@ -56,7 +56,7 @@ verify examples borrowed from Terraform against the selected OpenTofu version.
   read-only check. Report drift and leave the README update to the existing generation command.
 - **Review reusable module changes against the base revision.** Check input and output
   compatibility, changed defaults, resource address moves, and version floors. Inspect affected
-  callers and examples, and record any behavior the checks could not verify. The [modules.tf reviewer](https://github.com/modulestf/modulestf/blob/fd0b81bd6d5f8f3983b7c5bba354b76591cfd84b/.agents/skills/terraform-module-reviewer/SKILL.md) <!-- renovate: source-ref=master -->
+  callers and examples, and record any behavior the checks could not verify. The [modules.tf reviewer](https://github.com/modulestf/modulestf/blob/b802cda62742aac9dc69f8e824b32adeeb13404b/.agents/skills/terraform-module-reviewer/SKILL.md) <!-- renovate: source-ref=master -->
   is an optional reference for rule-by-rule review. Its bundled profile is specific to
   `terraform-aws-modules`. Apply the rules of the module under review.
 

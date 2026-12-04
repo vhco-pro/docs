@@ -16,8 +16,10 @@ Read the relevant pinned upstream skill before using it. These references make t
 available to any agent host; they do not install a plugin or run its tooling.
 
 Use the [VH & Co product landing theme](vh-product-landing.md) for new product
-landing pages. Other new or restyled interfaces use [VH Midnight](vh-midnight.md)
-by default. Follow the product's established identity and the owner's brief.
+landing pages. For native Windows desktop apps, use the
+[Windows 11 desktop styling guide](../conventions/windows-desktop-ui.md).
+Other new or restyled interfaces use [VH Midnight](vh-midnight.md) by default.
+Follow the product's established identity and the owner's brief.
 
 Browser extension work also follows the [browser extension design guide](browser-extension-design.md):
 its platform sources, pinned extension skills and measured popup conventions.
@@ -82,8 +84,9 @@ long content, empty states and reduced-motion behavior where applicable. On phon
 the actual reading and interaction flow. A wide table may need stacked definitions, field
 inspection or a separate example view. Do not hide content to make an overflow assertion pass.
 
-Open the rendered result at mobile and desktop sizes, exercise its real controls, and inspect
-screenshots. Verify any offline contract without network access. Test the relevant output
+Open the rendered result at the sizes the application supports, exercise its real controls, and
+inspect screenshots. Include mobile and desktop sizes for browser work. Verify any offline contract
+without network access. Test the relevant output
 from its real generator or application, not only a hand-edited mockup. For a remote session,
 give the owner a verified reachable private preview URL through the available host workflow.
 Preserve unrelated routes and distinguish a design prototype from integrated product output.

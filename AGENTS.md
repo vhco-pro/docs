@@ -16,10 +16,13 @@ pointers here, not copies of these instructions.
    a test, or when a suite is slow or flaky.
    For user-facing interface work in any stack, read and apply the
    [frontend design skill guide](guides/use-frontend-design-skills.md), including its rendered
-   mobile/desktop verification and interface-review procedure. Use the
+   verification and interface-review procedure. Use the
    [VH & Co product landing theme](guides/vh-product-landing.md) for new product landing pages
-   and [VH Midnight](guides/vh-midnight.md) for other new or restyled interfaces.
+   and [VH Midnight](guides/vh-midnight.md) for other new or restyled interfaces
+   outside native Windows desktop apps.
    Follow the product's established identity and the owner's brief.
+   Windows desktop UI work follows the
+   [Windows 11 desktop styling guide](conventions/windows-desktop-ui.md).
    Before designing or building a browser extension, also read the
    [browser extension design guide](guides/browser-extension-design.md).
    Read [TypeScript](conventions/typescript.md) for TypeScript and

@@ -10,7 +10,8 @@ Agents read [AGENTS.md](AGENTS.md). Humans and agents use these task routes:
 | Task | Read |
 | --- | --- |
 | Design a product landing page | [VH & Co product landing theme](guides/vh-product-landing.md) |
-| Choose the look of another new or restyled user-facing interface | [VH Midnight](guides/vh-midnight.md) |
+| Choose the look of another new or restyled interface outside native Windows desktop apps | [VH Midnight](guides/vh-midnight.md) |
+| Design, build or review a Windows desktop interface | [Windows 11 desktop styling](conventions/windows-desktop-ui.md) |
 | Change code or scripts | [Coding](conventions/coding.md) |
 | Write or check a shell script | [Bash and shell scripts](conventions/bash.md) |
 | Write Go | [Go](conventions/go.md) |

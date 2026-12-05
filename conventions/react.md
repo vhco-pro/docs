@@ -194,7 +194,7 @@ Adapted from Stackweaver at `12addcbe3a605ca083308a0df1b7647cdfb48600`:
 - [React: unnecessary effects](https://react.dev/learn/you-might-not-need-an-effect): derived state, event handling, and external synchronization.
 - [React: render purity](https://react.dev/reference/rules/components-and-hooks-must-be-pure): side effects belong outside rendering.
 - [React: custom lifecycle hooks](https://react.dev/learn/reusing-logic-with-custom-hooks#avoid-custom-lifecycle-hooks): avoid wrappers that obscure reactive dependencies.
-- [React's research skill](https://github.com/reactjs/react.dev/blob/15653c0f9b95d6c4845e614e5bcc94c7ee2128f6/.claude/skills/react-expert/SKILL.md) <!-- renovate: source-ref=main -->: documentation research process, not an application coding standard.
+- [React's research skill](https://github.com/reactjs/react.dev/blob/db4c455c987537e4f28a0ac10aa79f81e7756f05/.claude/skills/react-expert/SKILL.md) <!-- renovate: source-ref=main -->: documentation research process, not an application coding standard.
 - [Vercel React skill](https://github.com/vercel-labs/agent-skills/blob/063bee94c3f4df8453406c830b0a7df0f2860278/skills/react-best-practices/SKILL.md) <!-- renovate: source-ref=main -->: supplementary performance guidance; framework-specific recommendations are not universal React requirements.
 - [React: effect dependencies](https://react.dev/reference/eslint-plugin-react-hooks/lints/exhaustive-deps): complete dependency lists and stale closures.
 - [React Strict Mode](https://react.dev/reference/react/StrictMode): development setup/cleanup checks.

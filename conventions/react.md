@@ -195,7 +195,7 @@ Adapted from Stackweaver at `12addcbe3a605ca083308a0df1b7647cdfb48600`:
 - [React: render purity](https://react.dev/reference/rules/components-and-hooks-must-be-pure): side effects belong outside rendering.
 - [React: custom lifecycle hooks](https://react.dev/learn/reusing-logic-with-custom-hooks#avoid-custom-lifecycle-hooks): avoid wrappers that obscure reactive dependencies.
 - [React's research skill](https://github.com/reactjs/react.dev/blob/db4c455c987537e4f28a0ac10aa79f81e7756f05/.claude/skills/react-expert/SKILL.md) <!-- renovate: source-ref=main -->: documentation research process, not an application coding standard.
-- [Vercel React skill](https://github.com/vercel-labs/agent-skills/blob/063bee94c3f4df8453406c830b0a7df0f2860278/skills/react-best-practices/SKILL.md) <!-- renovate: source-ref=main -->: supplementary performance guidance; framework-specific recommendations are not universal React requirements.
+- [Vercel React skill](https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-best-practices/SKILL.md) <!-- renovate: source-ref=main -->: supplementary performance guidance; framework-specific recommendations are not universal React requirements.
 - [React: effect dependencies](https://react.dev/reference/eslint-plugin-react-hooks/lints/exhaustive-deps): complete dependency lists and stale closures.
 - [React Strict Mode](https://react.dev/reference/react/StrictMode): development setup/cleanup checks.
 - [React lazy loading](https://react.dev/reference/react/lazy) and [Suspense](https://react.dev/reference/react/Suspense): deferred component code, cached module results, loading boundaries, and error handling.

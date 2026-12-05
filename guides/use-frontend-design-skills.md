@@ -70,7 +70,7 @@ project context directly. Distinguish applying inspected guidance from executing
 
 ## Review the result
 
-Use [Vercel's web-design-guidelines review procedure](https://github.com/vercel-labs/agent-skills/blob/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62/skills/web-design-guidelines/SKILL.md) <!-- renovate: source-ref=main -->
+Use [Vercel's web-design-guidelines review procedure](https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines/SKILL.md) <!-- renovate: source-ref=main -->
 and the [selected interface rules](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md) <!-- renovate: source-ref=main -->
 to review the affected UI before handoff. This shared baseline selects the linked rule snapshot
 instead of the skill's floating `main` URL. A full upstream invocation also fetches the live

@@ -56,7 +56,7 @@ needs a fallback. Verify the behavior and any fallback in the relevant browsers 
 
 ## Critique and adapt
 
-Use [Impeccable](https://github.com/pbakaus/impeccable/blob/e94539ca3ec46669e6aa97a955a09f9e7594c4ba/.agents/skills/impeccable/SKILL.md) <!-- renovate: source-ref=main -->
+Use [Impeccable](https://github.com/pbakaus/impeccable/blob/25a741b4116772cf85cd5105ac8617000d8687fe/.agents/skills/impeccable/SKILL.md) <!-- renovate: source-ref=main -->
 for an explicit design critique, simplification, typography pass or responsive adaptation.
 Read the relevant playbook and craft guidance at that same commit. Its Read and Operate modes
 fit documentation and application screens; expression on a marketing page does not establish

@@ -41,6 +41,24 @@ code with actual line breaks, and structured settings in a suitable readable rep
 Preserve intentional escapes and scalar types. Do not globally replace backslash sequences
 or present a serialized object as the finished interface.
 
+### Style detail inspectors
+
+Put secondary actions for the selected item in the inspector header, near its title.
+An icon works for a familiar action such as focusing a graph on the selected item.
+Use a tooltip, an accessible name, a visible keyboard focus ring and an adequate touch target.
+Expose the active state of a toggle and keep a visible label when the icon is ambiguous.
+Reserve a full-width button for the pane's main action.
+
+Show exact addresses and expressions as selectable monospace snippets. Give them a quiet
+background and use syntax colour to distinguish meaningful parts such as prefixes, names
+or instance keys. Preserve the full value, including quotes and escapes. Wrap long values
+in narrow panes so readers can see and select the whole address.
+
+Show providers and integrations as identity rows. Lead with the display name and its known
+icon, with the source or alias below when it helps identify the instance. Use a neutral icon
+for an unknown provider and keep its name or source visible. Check both themes and use real
+long identifiers when verifying the layout.
+
 ## Check web platform support
 
 When choosing or changing an HTML, CSS or browser JavaScript feature, read the

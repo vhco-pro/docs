@@ -49,10 +49,10 @@ Use a tooltip, an accessible name, a visible keyboard focus ring and an adequate
 Expose the active state of a toggle and keep a visible label when the icon is ambiguous.
 Reserve a full-width button for the pane's main action.
 
-Show exact addresses and expressions as selectable monospace snippets. Give them a quiet
-background and use syntax colour to distinguish meaningful parts such as prefixes, names
-or instance keys. Preserve the full value, including quotes and escapes. Wrap long values
-in narrow panes so readers can see and select the whole address.
+Show exact addresses and expressions as selectable monospace snippets. Use the same
+highlighter, language grammar and light and dark themes as the product's other code views.
+Preserve the full value, including quotes and escapes. Wrap long values in narrow panes so
+readers can see and select the whole address.
 
 Show providers and integrations as identity rows. Lead with the display name and its known
 icon, with the source or alias below when it helps identify the instance. Use a neutral icon

@@ -44,7 +44,7 @@ or present a serialized object as the finished interface.
 ## Check web platform support
 
 When choosing or changing an HTML, CSS or browser JavaScript feature, read the
-[pinned Modern Web Guidance skill](https://github.com/GoogleChrome/modern-web-guidance/blob/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance/SKILL.md) <!-- renovate: source-ref=main -->
+[pinned Modern Web Guidance skill](https://github.com/GoogleChrome/modern-web-guidance/blob/583b65a74d801452949eee62242c1e432b804b1e/skills/modern-web-guidance/SKILL.md) <!-- renovate: source-ref=main -->
 and find the relevant pattern in the [published guide catalog](https://developer.chrome.com/docs/modern-web-guidance/guides).
 This lookup works in a browser with no agent plugin or CLI setup. For example, when adding a
 copy button, use the guide to check how to report a denied clipboard write.

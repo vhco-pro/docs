@@ -118,6 +118,8 @@ everything of its kind.
 Keep generated files and downloaded tools under a temporary or cache directory.
 Do not overwrite the caller's config or change the checkout's ownership. Runtime
 secrets stay in approved secret stores and never enter code, logs, or documents.
+Content a public site serves to any anonymous visitor is not a runtime secret: an
+agent may read it, but its output quotes no token, key or signed URL found there.
 
 ### Update owned configuration safely
 

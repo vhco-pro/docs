@@ -212,7 +212,7 @@ outside the normative baseline, so adding or editing an entry never makes a revi
 
 IDs are never reused. An entry answers its finding the way a stated limit does: a later pass does not raise
 the entry's substance again, unless it leaves an always-blocking defect, makes a criterion unmeetable or
-leaves the stated problem unsolved; then the finding is blocking against Scope and its `EVIDENCE` quotes
+leaves the stated problem unsolved; then the finding is raised against Scope and its `EVIDENCE` quotes
 the entry. Once the feature is merged, a pending entry's verdict may replace `pending`.
 
 ## Review log
@@ -244,6 +244,17 @@ EVIDENCE: <file:line, command and output, or quote>
 PROPOSAL: <one or two sentences>
 ```
 
+A spec review is one advisory pass. It reviews the whole document once and rates each finding `should-fix`
+or `nit` by the consequences below, never `blocking`: a finding those definitions call blocking is rated
+`should-fix` and listed first. The reviewer receives the document's stated limits and Deferred entries and
+does not raise them again, except a limit or entry that leaves an always-blocking defect, makes a criterion
+unmeetable or excludes a case the goal names, which it raises as `should-fix` with the limit quoted in
+`EVIDENCE`. The author applies the findings it agrees with in one revision, raises a judgement finding as an
+open question under the plausible-choice rule, and reports every finding's disposition to the owner:
+applied, stated limit, deferred, or declined with a reason. The owner accepts the resulting commit, with the
+answers folded in, without another review. A normative revision after acceptance gets one advisory review of
+its diff before the owner accepts it again.
+
 Rate each finding by its consequence. This is severity by consequence: what the finding would do to the
 product the repository describes in the `## Product profile` section of its root `AGENTS.md`, which says
 what the product is, who uses it, its stage, and what is at stake. Without a product profile, rate as for
@@ -274,11 +285,11 @@ An author may answer a finding with a stated limit instead of a new mechanism: a
 other change. It is the author's call, unless the limit excludes a case the goal, a criterion or a
 behavior Scope promises names; then it is an open question. A later pass does not raise the substance of a
 stated limit again, unless the limit leaves an always-blocking defect, makes a criterion unmeetable or
-leaves the stated problem unsolved; then the finding is blocking and its `EVIDENCE` quotes the limit.
+leaves the stated problem unsolved; then the finding is raised and its `EVIDENCE` quotes the limit.
 
 A spec review after the first is a scoped re-review: it covers the document diff since the previous spec
 review and every section that states a rule, ID or term the diff changes, and outside that scope it
-reports only blocking findings. The previous spec review is the latest spec review row whose commit is an
+reports only findings the definitions above call blocking. The previous spec review is the latest spec review row whose commit is an
 ancestor of the reviewed commit, acceptance rows aside. The pass is full when there is no previous spec
 review, or when a `covers` path outside the document or a docs pin bridge file changed between the two
 reviewed commits; a bridge file is one a repository pins its conventions revision in, such as
@@ -319,15 +330,15 @@ was not observed. A passing subset never upgrades a composite criterion.
 ## Acceptance
 
 1. Fold the owner's answers into the document and commit. Call that commit X.
-2. Run an independent spec review at X. Blocking findings are fixed and reviewed again by a new pass; a
-   blocking pass is never relabelled clean.
-3. The owner accepts in session.
-4. Append the acceptance row naming that review.
+2. Run one independent advisory spec review at X. The author applies the findings it agrees with in one
+   revision, folds in the owner's answers to any open questions, and reports every finding's disposition.
+3. The owner accepts the resulting commit in session.
+4. Append the acceptance row naming that review, at the accepted commit.
 5. Move the document to `planned` once the gate passes.
 
 A request to investigate or draft is not permission to build, and an issue comment never changes a
-status. A re-review caused only by changes on the default branch keeps the acceptance when the normative
-baseline is unchanged.
+status. Changes on the default branch alone need no new spec review; the acceptance holds while the
+normative baseline is unchanged.
 
 ## Rules
 
@@ -375,15 +386,14 @@ record_severity: '^SEVERITY: (blocking|should-fix|nit)$'
 record_no_findings: '^NO FINDINGS$'
 local_format_declaration: '^Feature document format: local$'
 gates:
-  planned: [no_open_questions, test_plan_complete, spec_review_fresh, spec_review_clean, accepted, on_feature_branch_if_set]
-  in-progress: [no_open_questions, test_plan_complete, spec_review_fresh, spec_review_clean, accepted, tasks_populated, on_feature_branch_if_set]
-  complete: [no_open_questions, test_plan_complete, spec_review_fresh, spec_review_clean, accepted, all_met, impl_review_fresh, impl_review_clean, feature_tree_clean, on_feature_branch_if_set]
+  planned: [no_open_questions, test_plan_complete, spec_review_clean, accepted, on_feature_branch_if_set]
+  in-progress: [no_open_questions, test_plan_complete, spec_review_clean, accepted, tasks_populated, on_feature_branch_if_set]
+  complete: [no_open_questions, test_plan_complete, spec_review_clean, accepted, all_met, impl_review_fresh, impl_review_clean, feature_tree_clean, on_feature_branch_if_set]
 next:
   - { status: [draft, planned, in-progress], when: not no_open_questions, do: owner decision }
   - { status: [draft, planned, in-progress], when: not on_feature_branch_if_set, do: owner decision }
   - { status: [draft, planned, in-progress], when: not test_plan_complete, do: spec }
-  - { status: [draft, planned, in-progress], when: not spec_review_fresh, do: spec review }
-  - { status: [draft, planned, in-progress], when: not spec_review_clean, do: spec }
+  - { status: [draft, planned, in-progress], when: not spec_review_clean, do: spec review }
   - { status: [draft, planned, in-progress], when: not accepted, do: owner acceptance }
   - { status: draft, do: spec }
   - { status: planned, when: not tasks_populated, do: tasks }

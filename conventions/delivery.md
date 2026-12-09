@@ -137,6 +137,33 @@ tracker before the feature is complete. The same holds for every PR and tracking
 or not: a PR that resolves only part of an issue says `Refs`, so it cannot close a multi-item issue on
 merge.
 
+## Merge authority
+
+The owner decides open-ended work. Verified mechanical work merges through its gates without asking
+the owner again.
+
+- **Open-ended work stays with the owner.** A change that decides scope, product behavior, user
+  experience or design direction needs the owner's approval to merge, and so does accepting a spec,
+  tagging, releasing, deploying, a change whose correctness turns on security judgment, a change to the
+  gates themselves (CI, branch protection, agent instructions, the loop's settings and checks) and any
+  destructive operation.
+- **Mechanical work merges through gates.** A change is mechanical when executable checks against a fixed
+  contract fully decide whether it is correct: an API wire contract and a provider's acceptance suite
+  against the live API, a schema, a document format and its checker, a dependency's published interface.
+  Once every check passes on the exact head, it implements accepted scope, and no open question or owner
+  decision is pending, the agent merges it. Examples: a provider PR implementing an accepted spec with
+  passing acceptance tests, a follow-up verdict PR, a bot dependency update that passes, and test
+  infrastructure whose own checks pass.
+- **Opt in per repository.** A repository opts in explicitly and names which paths and checks make a
+  change mechanical. Without that declaration every merge needs the owner. A change cannot opt itself in:
+  the declaration is read from the default branch, and editing it is a gate change.
+- **Doubt goes to the owner.** A failed, skipped or unrun check, a pending question or any doubt about a
+  condition sends the merge to the owner with the evidence.
+
+In the vh-adlc loop this is the `contract_verified_merge` setting and its `merge-eligibility` check; the
+[contract-verified merge rule](https://github.com/michielvha/vh-adlc/blob/main/plugins/vh-adlc/references/authority.md#contract-verified-merge)
+defines the conditions.
+
 ## Pinning and updates
 
 Pin external GitHub Actions and reusable workflows to full 40-character commit
@@ -183,7 +210,8 @@ security alerts or close someone else's existing update PRs as cleanup.
 
 See [managed dependency updates](../knowledge/managed-renovate.md) for the
 configuration and rollout procedure. Green CI is evidence, not approval to merge
-or to publish a release.
+or to publish a release; a passing update merges without the owner only under
+[merge authority](#merge-authority).
 
 Download executable tools at an exact version and verify an independently pinned
 checksum before executing them. Do not silently accept a different preinstalled

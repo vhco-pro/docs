@@ -189,7 +189,7 @@ at commit `5863806dd4e15c63174bee4e7515a4256792ecfa`. Changes from the original:
 - Invocation switches are described per host instead of assuming one harness.
 
 Update this page by re-reading the upstream files at a new commit and recording that commit here.
-Use the [upstream update reference](https://github.com/mattpocock/skills/tree/b2fb44151ea2afdfc7a15b5928eff495285e2dc4/skills/productivity/writing-for-agents) <!-- renovate: source-ref=main -->
+Use the [upstream update reference](https://github.com/mattpocock/skills/tree/9169c92c5e536f285f006f878095963b4afc675e/skills/productivity/writing-for-agents) <!-- renovate: source-ref=main -->
 to review new revisions. Change the provenance when the adaptation changes.
 
 The original is distributed under the MIT License:

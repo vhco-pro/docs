@@ -68,17 +68,113 @@ only within the task's authority. If the launcher is unavailable or declined, fo
 skill's documented fallback, report that context loading did not run, and inspect existing
 project context directly. Distinguish applying inspected guidance from executing the full skill.
 
+## Interaction and motion details
+
+Apply these rules when building or reviewing controls, overlays, transitions and surfaces. They
+are this repository's rules, collected from the sources in the
+[2026-12-09 research report](../reports/2026-12-09-interface-craft-sources.md). The product's
+design system supplies the actual tokens, curves and radii. Where a pinned skill on this page
+gives a different value, this section wins. The accessibility floors below apply even when a
+product's design system is looser.
+
+### States
+
+- Give every interactive element a rest, hover, `:focus-visible`, pressed and disabled state, and
+  a loading state when its action is asynchronous. Hover, pressed and focus are more prominent
+  than rest. Never remove the focus outline without a visible replacement.
+- Put hover effects inside `@media (hover: hover) and (pointer: fine)`, because touch devices fire
+  hover on tap. Nothing may be reachable only by hovering.
+- Pressable controls may scale to between `0.96` and `0.98` on `:active`, over 100 to 160 ms.
+  Never go below `0.95`. Leave press scaling off inline links and dense list rows.
+- Draw each icon once with `currentColor` and give it its states through colour and opacity, not
+  separate assets. Use the outline variant by default and the filled variant for the active or
+  selected state when the set has both. Match the icon stroke to the weight of the text beside it,
+  and use one icon set on a surface.
+
+### Hit areas
+
+- Every pointer target is at least 24 by 24 CSS pixels, as WCAG 2.2 success criterion 2.5.8
+  requires. A smaller target passes only when a 24 pixel circle centred on it intersects no other
+  target and no other small target's circle. Inline links in running text are exempt.
+- Phone and touch-first layouts use 44 by 44 pixel targets. Dense desktop toolbars aim for 40 by
+  40.
+- Grow a small control's target with padding or a pseudo-element instead of enlarging what it
+  draws. Two targets never overlap. A checkbox or radio and its label form one target.
+
+### Motion
+
+- Decide whether to animate by how often a person sees the motion. Keyboard-initiated actions and
+  anything used many times a day, such as a command palette, shortcuts and list navigation, get no
+  animation. Hover and other routine feedback gets at most a 150 ms colour or opacity change.
+  Occasional overlays get standard motion. Rare moments, such as onboarding, may get more.
+- Durations: press feedback 100 to 160 ms; tooltips and small popovers 125 to 200 ms; menus and
+  selects 150 to 250 ms; modals, drawers and sheets 200 to 500 ms. Other interface motion stays
+  under 300 ms. Exits are no slower than entrances and move less.
+- Easing: a strong ease-out for anything entering or leaving, ease-in-out for an element moving
+  on screen, linear only for constant progress. Never use ease-in for a response to the user.
+  Springs for interface motion use no bounce; keep bounce for drags and gestures that need it.
+- Animate `transform` and `opacity` by default. `filter` and `clip-path` are allowed when the
+  transition stays smooth on the target devices; never animate width, height, margin, padding or
+  position offsets. Name the transitioned properties and never write `transition: all`. Add
+  `will-change` only to fix observed first-frame stutter, and only for compositor properties.
+- Use CSS transitions for interactive state so the motion can be interrupted and retargeted.
+  Keep keyframes for sequences that run once.
+- Popovers, menus and tooltips scale from their trigger, through `transform-origin`. Modals stay
+  centred. Never animate from `scale(0)`; start at `0.9` to `0.95` together with opacity.
+- Delay the first tooltip in a group. Once one is open, its neighbours open at once without
+  animation.
+- Do not animate content on first render or on page load, except one deliberate entrance. Never
+  fade in every section or card on scroll. Stagger only an infrequent group entrance, at 30 to 80
+  ms between items, and never block interaction while it plays.
+- Content is visible by default and the animation starts from that state. With reduced motion or
+  without JavaScript, nothing stays hidden.
+- Under `prefers-reduced-motion: reduce`, remove movement: translation, scaling, parallax and
+  automatic scrolling. Keep short opacity and colour changes that carry state. Motion that plays
+  automatically for more than five seconds next to other content needs a pause or stop control.
+- Motion is never the only feedback. Every animated change of state also shows a static cue, such
+  as a colour, an icon or a label.
+
+### Surfaces, alignment and type
+
+- Make nested corners concentric: the outer radius is the inner radius plus the padding between
+  them. When that padding exceeds about 24 pixels, choose each radius independently from the
+  product's scale.
+- Replace a border that exists only to suggest depth with a layered, transparent shadow. Keep
+  borders that identify a control, divide a structure or show a state, and keep those at a
+  contrast of at least 3:1 against adjacent colours.
+- Align optically where geometric centring looks wrong. A button with text and a trailing icon
+  takes about 2 pixels less padding on the icon side. Shift a play triangle slightly right, or
+  better, correct the icon's SVG.
+- Use `font-variant-numeric: tabular-nums` for numbers that update or line up in columns. Use
+  `text-wrap: balance` on headings and `text-wrap: pretty` on body text where the project's
+  Baseline target allows.
+
+### References from other products
+
+A screenshot, flow or component from another product is evidence for a decision, not a template.
+Never copy another product's code, copy, imagery or signature effect into the work.
+
 ## Review the result
 
 Use [Vercel's web-design-guidelines review procedure](https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines/SKILL.md) <!-- renovate: source-ref=main -->
 and the [selected interface rules](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md) <!-- renovate: source-ref=main -->
-to review the affected UI before handoff. This shared baseline selects the linked rule snapshot
-instead of the skill's floating `main` URL. A full upstream invocation also fetches the live
-rules as that skill requests; record the exact revision used and report material differences
-from the shared baseline.
+to review the affected UI before handoff. At the pinned commit the skill bundles that same rule
+snapshot and tells the agent not to fetch rules from the network. If an installed copy uses
+other rules, record the exact revision used and report material differences from the shared
+baseline.
+
+This is the one review procedure. Do not run a second review skill beside it, such as Emil
+Kowalski's `review-animations` or the review mode of `make-interfaces-feel-better`; the rules
+this repository takes from them are in [Interaction and motion details](#interaction-and-motion-details),
+which wins where they differ from the review rules. The rule snapshot lists Title Case for
+headings and buttons; that line is not a shared rule, so follow the product's own copy style.
+Its "animate `transform`/`opacity` only" line is read as the default that the motion rules above
+describe.
 
 Check keyboard access, focus, semantic controls, labels, contrast, touch targets, overflow,
-long content, empty states and reduced-motion behavior where applicable. On phones, inspect
+long content, empty states and reduced-motion behavior where applicable. Walk each changed
+control through its states on a fine pointer and on touch. Replay changed motion slowly, for
+example at 10 percent speed in the browser's animation tools, to see easing and origin. On phones, inspect
 the actual reading and interaction flow. A wide table may need stacked definitions, field
 inspection or a separate example view. Do not hide content to make an overflow assertion pass.
 
@@ -102,3 +198,26 @@ material; this guide links to the maintained sources rather than vendoring them.
 Update source pins through a reviewed documentation change. Consumer repositories adopt this
 guide when their shared-docs pin includes it. Adding the guide on a local branch does not
 change an older pinned consumer or establish that every agent complied.
+
+## Sources
+
+The rules under [Interaction and motion details](#interaction-and-motion-details) were taken from
+these sources at the commits read. They are attribution, not pins to follow; the
+[research report](../reports/2026-12-09-interface-craft-sources.md) gives each verdict.
+
+- [Emil Kowalski, `emil-design-eng`](https://github.com/emilkowalski/skills/blob/fba220cc17cf5699e925e6b7eac006c36eed0d00/skills/emil-design-eng/SKILL.md)
+  and [`review-animations` standards](https://github.com/emilkowalski/skills/blob/fba220cc17cf5699e925e6b7eac006c36eed0d00/skills/review-animations/STANDARDS.md),
+  MIT: animate-or-not by frequency, duration ranges, easing, trigger origin, tooltip delay, press
+  scale, stagger spacing, hover media query and reduced motion.
+- [Jakub Krehel, `make-interfaces-feel-better`](https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/skills/make-interfaces-feel-better/SKILL.md)
+  and its [surfaces reference](https://github.com/jakubkrehel/make-interfaces-feel-better/blob/7e2fab591128e6d41fa03e04f4a4926136c0b3cf/skills/make-interfaces-feel-better/surfaces.md),
+  MIT: concentric radii, optical alignment, shadows for depth, hit areas, icon states and stroke,
+  tabular numbers, text wrapping, slow-motion review and motion as never the only feedback.
+- [Impeccable craft floor](https://github.com/pbakaus/impeccable/blob/0d1c6c67c282c72d9ce8934fa413ccd943304136/.agents/skills/impeccable/reference/craft-floor.md),
+  Apache-2.0: motion from an already-visible default and no identical entrance on every section.
+- [Taste Skill](https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/SKILL.md),
+  MIT: nothing stays hidden under reduced motion, and no scroll fade-in on every card.
+- [ThinkUI skills](https://thinkui.xyz/skills) and [Uizze documentation](https://uizze.com/docs):
+  references are evidence for a decision, not a template.
+- [W3C, Understanding SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html):
+  the 24 pixel floor, its spacing exception and the inline-link exemption.

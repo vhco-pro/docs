@@ -68,6 +68,27 @@ only within the task's authority. If the launcher is unavailable or declined, fo
 skill's documented fallback, report that context loading did not run, and inspect existing
 project context directly. Distinguish applying inspected guidance from executing the full skill.
 
+## Second opinion on art direction
+
+[Taste Skill](https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/SKILL.md) <!-- renovate: source-ref=main -->
+is the second-opinion source for art direction. The house defaults, VH Midnight and the product
+landing theme, are work in progress, and the owner wants to learn from this skill before
+reworking them. Consult it when the default design pass is not producing a good result, or when
+the owner asks to explore a new direction.
+
+Use it after the default pass, never beside it as a second set of rules. Treat each of its
+suggestions as a proposal: weigh it against the owner's brief, the product's identity and the
+conventions on this page, then adopt, adapt or drop it, and say which. Its own house rules claim
+to win over everything else; here they do not. Its violet ban does not apply, and colour follows
+the [interface colour guideline](../conventions/interface-colour.md) and the product. Its Stop
+hook and its scripts run only when the owner asks for the skill to be installed, within the
+task's authority, as described under [Access, updates and adoption](#access-updates-and-adoption).
+
+When one of its opinions improves a result, record it in the change's notes as a candidate for
+the house theme. The owner decides later whether it moves into the defaults. The
+[2026-12-09 research report](../reports/2026-12-09-interface-craft-sources.md#ideas-to-explore-for-the-house-theme)
+lists the first candidates.
+
 ## Interaction and motion details
 
 Apply these rules when building or reviewing controls, overlays, transitions and surfaces. They
@@ -216,7 +237,8 @@ these sources at the commits read. They are attribution, not pins to follow; the
 - [Impeccable craft floor](https://github.com/pbakaus/impeccable/blob/0d1c6c67c282c72d9ce8934fa413ccd943304136/.agents/skills/impeccable/reference/craft-floor.md),
   Apache-2.0: motion from an already-visible default and no identical entrance on every section.
 - [Taste Skill](https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/SKILL.md),
-  MIT: nothing stays hidden under reduced motion, and no scroll fade-in on every card.
+  MIT, also pinned above as the second opinion: nothing stays hidden under reduced motion, and no
+  scroll fade-in on every card.
 - [ThinkUI skills](https://thinkui.xyz/skills) and [Uizze documentation](https://uizze.com/docs):
   references are evidence for a decision, not a template.
 - [W3C, Understanding SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html):

@@ -7,10 +7,11 @@ against what the [frontend design skill guide](../guides/use-frontend-design-ski
 pins and against the related conventions. It ends with the conflicts between them and how the
 guide now resolves each one.
 
-No new source is pinned. Impeccable and the Vercel review procedure were already pinned and stay
-the critique vocabulary and the one review procedure. Concrete rules from Emil Kowalski's skills,
-Make Interfaces Feel Better and Taste Skill are rewritten as this repository's own text in the
-guide's new [Interaction and motion details](../guides/use-frontend-design-skills.md#interaction-and-motion-details)
+Impeccable and the Vercel review procedure were already pinned and stay the critique vocabulary
+and the one review procedure. Taste Skill is newly pinned as a second opinion on art direction,
+consulted after the default design pass and never beside it. Concrete rules from Emil Kowalski's
+skills, Make Interfaces Feel Better and Taste Skill are rewritten as this repository's own text in
+the guide's new [Interaction and motion details](../guides/use-frontend-design-skills.md#interaction-and-motion-details)
 section. ThinkUI and Uizze are skipped.
 
 ## Review scope
@@ -45,7 +46,7 @@ page names two public skill repositories; those were not read.
 | --- | --- | --- | --- | --- |
 | ThinkUI | Hosted MCP server returning screenshots, flows, components, animated icons and fonts, plus two small skills | Proprietary service; 12 free calls, then $7.99 a month or $152 once. Components and many icons are MIT, most screenshots are study-only | Reference material only; no review overlap | Skip; harvest one principle |
 | Uizze | Hosted MCP server and web library of captured app screens, fonts, icons and design packs | Proprietary service; $36 a quarter, $85 a year or $199 once, no voluntary refunds. Reference content is "for research and comparison" only | Reference material only | Skip; harvest one principle |
-| Taste Skill | Opinionated generator for marketing and company websites, with scripts, an asset kit and a Stop hook that runs its own gate | MIT | Overlaps Anthropic frontend-design, Impeccable and the product landing theme | Skip as a pin; harvest two rules |
+| Taste Skill | Opinionated generator for marketing and company websites, with scripts, an asset kit and a Stop hook that runs its own gate | MIT | Overlaps Anthropic frontend-design, Impeccable and the product landing theme | Second opinion and future exploration: pinned, consulted after the default pass; two rules harvested |
 | Emil Kowalski's skills | 22 skills; `emil-design-eng` holds the design-engineering rules, `review-animations` is a strict motion review | MIT | `review-animations` and the main skill's required review format overlap the Vercel review procedure | Harvest rules; do not pin |
 | Vercel web-design-guidelines | Review skill over a rule snapshot covering accessibility, forms, motion, content and theming | MIT rules, already pinned at the commits above | It is the current review procedure | Keep as the one review procedure |
 | Impeccable | Design vocabulary and critique workflow with modes, playbooks and a craft floor | Apache-2.0, already pinned | It is the current critique source | Keep; harvest two craft-floor lines into the new section |
@@ -80,13 +81,25 @@ everything else" and include a hover layer that must never be stripped, a hero e
 page, one or two dealt creative moments per page, and a ban on violet anywhere in a design. It
 ships a Stop hook that runs `gate.mjs` and expects Node, Chrome and its own asset kit.
 
-Pinning it would put a second design reference beside Anthropic's guidance and Impeccable, with
-house rules that override the owner's brief, VH Midnight and the product landing theme. VH
-Midnight says the style "does not require cards, summary metrics, blur, animation or a
-particular page layout", which the mandatory motion layer contradicts. Its hook also acts beyond
-consulting a source. Two rules hold up on their own and were kept: under reduced motion nothing
-stays hidden, and no card or section fades in on scroll by default. The repository's star count is
-not evidence of quality.
+As a default it would fight the existing rules. Its house rules override the owner's brief, VH
+Midnight and the product landing theme, and VH Midnight says the style "does not require cards,
+summary metrics, blur, animation or a particular page layout", which the mandatory motion layer
+contradicts. Its hook also acts beyond consulting a source.
+
+The verdict is second opinion and future exploration. The owner considers the house theme work
+in progress and wants to learn from this skill before reworking it. It is the most developed art
+direction source of the seven: it has opinions on layout, photography, copy and motion, and
+checks them in a real browser. The guide pins it at `952435f` and gives it its own step:
+[Second opinion on art direction](../guides/use-frontend-design-skills.md#second-opinion-on-art-direction).
+It is consulted when the default pass does not produce a good result or when the owner asks to
+explore a direction. It is never run beside the default pass as a second rule set. Each
+suggestion is weighed against the brief and the conventions before it is used. Its Stop hook,
+its violet ban and its claim to override the brief are not adopted. Opinions that improve a
+result are recorded as candidates for the house theme, for the owner to fold in later.
+
+Two rules hold up on their own and went straight into the guide: under reduced motion nothing
+stays hidden, and no card or section fades in on scroll by default. The repository's star count
+is not evidence of quality.
 
 ### Emil Kowalski's skills
 
@@ -137,11 +150,11 @@ smoothing rule were left out as preferences rather than shared rules.
 | Animated properties | Vercel: animate `transform` and `opacity` only. Impeccable: reach past them to blur, clip-path, mask and shadow | `transform` and `opacity` by default; `filter` and `clip-path` when measured smooth; never layout properties. The guide says how to read the Vercel line |
 | Hit area size | Make Interfaces Feel Better: 44 pixels for touch, 40 for dense desktop. Taste Skill: 44 pixels with an 8 pixel gap. WCAG 2.2: 24 pixel minimum. Browser extension guide: at least 24 pixels | 24 pixels is the floor everywhere, with the WCAG spacing exception; 44 for phone and touch-first layouts; aim for 40 in dense desktop toolbars. The extension guide's 24 pixel popup rule stays valid |
 | Borders and shadows | Make Interfaces Feel Better and Emil Kowalski: prefer shadows to borders. VH Midnight: use a stronger border for interactive controls, 3:1 boundaries | Replace only borders that suggest depth. Borders that identify a control, divide a structure or show a state stay, at 3:1 |
-| Mandatory motion | Taste Skill: a hover layer and hero entrance on every page, never stripped. VH Midnight: animation not required. Emil Kowalski: no animation on high-frequency actions | Taste Skill is not pinned. Motion follows the frequency test; the owner's brief and the product's identity decide expression |
-| Violet ban | Taste Skill bans violet and lavender in any design | Not adopted. The [interface colour guideline](../conventions/interface-colour.md) and the product's identity decide colour |
+| Mandatory motion | Taste Skill: a hover layer and hero entrance on every page, never stripped. VH Midnight: animation not required. Emil Kowalski: no animation on high-frequency actions | Taste Skill is a second opinion only, so its motion layer is a proposal. Motion follows the frequency test; the owner's brief and the product's identity decide expression |
+| Violet ban | Taste Skill bans violet and lavender in any design | Not adopted; the guide says so in the second-opinion step. The [interface colour guideline](../conventions/interface-colour.md) and the product's identity decide colour |
 | Heading and button case | Vercel rule snapshot: Title Case. The [humanize prose guide](../guides/humanize-prose.md) treats title case applied by rule as a tell | The guide marks the Title Case line as not a shared rule; the product's copy style wins |
 | Two review procedures | Emil Kowalski's `review-animations` and Make Interfaces Feel Better's review modes beside Vercel's | One review procedure, Vercel's. The guide names the other two and says not to run them beside it; their rules live in the new section |
-| Two design references | Taste Skill, ThinkUI and Uizze each want to be the reference source beside Anthropic's guidance and Impeccable | None added. Anthropic's guidance shapes the design, Impeccable critiques it, and outside screens are evidence only |
+| Two design references | Taste Skill, ThinkUI and Uizze each want to be the reference source beside Anthropic's guidance and Impeccable | Anthropic's guidance shapes the design and Impeccable critiques it. Taste Skill comes in only after that pass, as a second opinion whose suggestions are weighed, not applied wholesale. Outside screens are evidence only |
 | Reduced motion | Vercel: provide a reduced variant or disable. Emil Kowalski: fewer and gentler, not zero | Remove movement, keep short opacity and colour changes that carry state. Both sources accept this |
 
 No harvested rule contradicts the [frontend testing standard](../conventions/frontend-testing.md),
@@ -150,8 +163,31 @@ slow replay of changed motion. The [React convention](../conventions/react.md) i
 Emil Kowalski's legacy `useEffect` mount pattern is not adopted; React work follows that
 convention.
 
+## Ideas to explore for the house theme
+
+These Taste Skill opinions are candidates for when the owner reworks VH Midnight and the product
+landing theme. None is a rule yet; each needs trying against a real product first.
+
+- One system per product: one button pair, one card style, one radius scale and one link look,
+  with at most two boxes nested.
+- Equal left and right content edges, with every block on the container or grid lines.
+- On landing pages, one section per screen at 1440 by 900, with the hero alone on the first
+  screen and its main action inside it.
+- Show the real product: its own interface as live HTML or real photographs, never a generic
+  dashboard or mood stock.
+- Real full-colour icons for named tools and products, never drawn look-alikes.
+- No caption under an image; licence credits go in one footer line.
+- Copy rules: headings name things, buttons pair a verb with an object, at most two hero actions,
+  and about 60 to 80 words a screen on software pages.
+- One deliberate hero entrance and at most one or two authored moments per page, instead of
+  scattered effects.
+- Every visual renders at 1440, 1024, 768 and 390 pixels wide, with a still fallback when an
+  effect is refused.
+
 ## What changed
 
+- The guide pins Taste Skill in a new [Second opinion on art direction](../guides/use-frontend-design-skills.md#second-opinion-on-art-direction)
+  step, with a Renovate comment like the other pins.
 - The guide gained [Interaction and motion details](../guides/use-frontend-design-skills.md#interaction-and-motion-details)
   with rules for states, hit areas, motion, surfaces and outside references.
 - Its review step names the single review procedure, sets aside the Title Case line and adds a
@@ -159,7 +195,7 @@ convention.
 - Its review step no longer says the Vercel skill fetches live rules; at the pinned commit it
   bundles the same snapshot.
 - Its new Sources section attributes the harvested rules. Those links are commit snapshots of
-  what was read, not pins to follow, so they carry no Renovate comment.
+  what was read, so they carry no Renovate comment; the Taste Skill pin in its own step does.
 
 ## Sources
 

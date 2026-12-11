@@ -105,7 +105,11 @@ A feature follows the [feature-document standard](feature-documents.md).
   force-pushed once a review has cited its commits.
 - **One writer per feature.** Separate features may run in parallel worktrees. A claim advertises a branch;
   it is not a lock. Another session takes over a feature only after the owner confirms the earlier writer
-  has stopped. Never force-checkout, reset, prune or delete a worktree to take one over.
+  has stopped. In the vh-adlc loop, the owner's request to orchestrate a workstream gives that confirmation
+  in advance for one bounded case, the
+  [orchestration handover](https://github.com/michielvha/vh-adlc/blob/main/plugins/vh-adlc/references/authority.md#handoff);
+  every other takeover still waits for the owner. Never force-checkout, reset, prune or delete a worktree
+  to take one over.
 - **Review committed work.** Commit relevant changes before an implementation review; only a review of an
   exact commit can complete a feature. Leave unrelated staged, unstaged and untracked work untouched.
 - **Prove the real release path.** A feature document names every artifact its change affects and the

@@ -77,7 +77,7 @@ does not conflict with the platform sources above and the exceptions listed here
 
 ### Chrome extension APIs: Google's `chrome-extensions`
 
-[`chrome-extensions`](https://github.com/GoogleChrome/modern-web-guidance/blob/583b65a74d801452949eee62242c1e432b804b1e/skills/chrome-extensions/SKILL.md) <!-- renovate: source-ref=main -->
+[`chrome-extensions`](https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/SKILL.md) <!-- renovate: source-ref=main -->
 in `GoogleChrome/modern-web-guidance`, Apache-2.0. The `GoogleChrome` organization also hosts
 `chrome-extensions-samples` and Lighthouse, whose homepages are on developer.chrome.com, and its
 public members include Chrome developer relations staff. GitHub does not show it as a verified

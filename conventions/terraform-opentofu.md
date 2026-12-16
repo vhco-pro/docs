@@ -40,12 +40,17 @@ verify examples borrowed from Terraform against the selected OpenTofu version.
   `validate`. Initialize fixtures and reusable modules with the dependencies they
   actually declare. Select dependent roots when a shared module changes. Run TFLint
   with the repo's pinned rules and only relevant provider plugins.
-- **Scan source for misconfiguration.** Start with one maintained scanner. Trivy is
-  the proposed default because it includes the former tfsec checks. Prove it scans
-  the intended files by checking a clean fixture and a known violation. Record the
-  checks that apply to the selected providers. Add another policy scanner only for an
-  identified coverage gap. Scope exceptions to the specific check and resource, with
-  a reason and review date.
+- **Scan source for misconfiguration.** Keep Trivy as the default blocking scanner.
+  Verify coverage with a clean fixture and a known violation. Scope exceptions to
+  the specific check and resource, with a reason and review date.
+- **Compare Trivy and Checkov on the Terraform codebase.** Run both in report mode
+  when establishing the scan baseline or when a provider, scanner, or policy change
+  could alter coverage. Use pinned scanner versions, the same source revision and
+  roots, and comparable module and input resolution. Record overlapping and unique
+  findings. Verify which findings apply to the code before changing a gate.
+  Choose supplemental checks that cover a demonstrated gap. Promote selected checks
+  to blocking after they have been verified against a clean fixture and a known
+  violation. Record the chosen checks and their scope in the repository.
 - **Exercise module behavior.** Use engine-native plan tests with mocked providers where
   the selected engine and provider support them. Assert resource shapes, derived values
   and input refusals. Use Go integration tests when a behavior needs an actual provider
@@ -77,4 +82,5 @@ deployment path.
   and [Terraform sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data).
 - [TFLint](https://github.com/terraform-linters/tflint),
   [tfsec migration to Trivy](https://github.com/aquasecurity/tfsec/blob/master/tfsec-to-trivy-migration-guide.md)
-  and [Trivy misconfiguration scanning](https://trivy.dev/docs/latest/scanner/misconfiguration/).
+  [Trivy misconfiguration scanning](https://trivy.dev/docs/latest/scanner/misconfiguration/),
+  and [Checkov Terraform scanning](https://www.checkov.io/7.Scan%20Examples/Terraform.html).

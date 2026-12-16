@@ -177,7 +177,7 @@ Never copy another product's code, copy, imagery or signature effect into the wo
 
 ## Review the result
 
-Use [Vercel's web-design-guidelines review procedure](https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines/SKILL.md) <!-- renovate: source-ref=main -->
+Use [Vercel's web-design-guidelines review procedure](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md) <!-- renovate: source-ref=main -->
 and the [selected interface rules](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md) <!-- renovate: source-ref=main -->
 to review the affected UI before handoff. At the pinned commit the skill bundles that same rule
 snapshot and tells the agent not to fetch rules from the network. If an installed copy uses

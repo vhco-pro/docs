@@ -11,6 +11,11 @@ Use this theme for new VH & Co product landing pages when the product has no
 established landing design. Use [VH Midnight](vh-midnight.md) for application
 interfaces and documentation reading surfaces.
 
+## Static landing page template
+
+For a static starting point, use the [VH & Co landing page template](https://github.com/vhco-pro/landing-page-template).
+The repository is private and requires GitHub access. It includes a sample landing page with an animated VH & Co mark and a local preview command in its README.
+
 ## Palette and layout
 
 Use a near-black canvas, white serif display headings, and quiet gray supporting

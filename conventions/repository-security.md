@@ -56,6 +56,20 @@ local CI command ([CI by repository visibility](delivery.md#ci-by-repository-vis
 the [PHP checks](php.md#security-checks) where applicable. Record the chosen tools, rules, coverage and
 findings. Their command-line results remain usable when GitHub-hosted alert ingestion is unavailable.
 
+## Source security scanning (SAST)
+
+Choose a source-security analyzer for each application language. Use the public and private repository
+rules above to decide where it runs. [Semgrep Community Edition](https://docs.semgrep.dev/getting-started/quickstart-ce)
+is an option for local scans, languages outside CodeQL coverage, and project-specific rules. Check its
+[language support and analysis limits](https://docs.semgrep.dev/semgrep-ce-languages) for the code you
+scan. Record any gaps the selected analyzer leaves.
+
+Record the scanner version, rule set and revision, scanned paths, exclusions, and which findings fail
+CI. Pin the scanner and use checked-in rules or rules from an immutable revision. Start supplemental
+scans in report-only mode and compare the results with existing checks before making rules blocking.
+Verify a positive and a clean fixture before relying on a blocking rule. Treat scanner errors and
+unexpectedly empty coverage as incomplete. Record the scope and reason for each suppression.
+
 ## Secret scan coverage
 
 Record what each check scanned. A local hook can inspect staged changes. A pull

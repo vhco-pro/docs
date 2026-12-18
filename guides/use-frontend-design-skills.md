@@ -175,6 +175,10 @@ product's design system is looser.
 A screenshot, flow or component from another product is evidence for a decision, not a template.
 Never copy another product's code, copy, imagery or signature effect into the work.
 
+For an interactive dependency graph, topology map or knowledge graph, use the
+[graph explorer guide](interactive-graph-explorers.md) for reference screens, layout choices and
+the exploration and inspection journey.
+
 ## Review the result
 
 Use [Vercel's web-design-guidelines review procedure](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md) <!-- renovate: source-ref=main -->

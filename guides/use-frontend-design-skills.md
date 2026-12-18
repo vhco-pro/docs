@@ -70,7 +70,7 @@ project context directly. Distinguish applying inspected guidance from executing
 
 ## Second opinion on art direction
 
-[Taste Skill](https://github.com/Leonxlnx/taste-skill/blob/7de35f0ae302b709f3d3e402d637288bd0298632/skills/taste-skill/SKILL.md) <!-- renovate: source-ref=main -->
+[Taste Skill](https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/SKILL.md) <!-- renovate: source-ref=main -->
 is the second-opinion source for art direction. The house defaults, VH Midnight and the product
 landing theme, are work in progress, and the owner wants to learn from this skill before
 reworking them. Consult it when the default design pass is not producing a good result, or when

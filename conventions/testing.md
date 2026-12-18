@@ -48,6 +48,8 @@ produces. Otherwise the broken code can satisfy the test through another path.
 
 A guard over a set of cases covers only the cases it can see. When a guard checks recorded fixtures,
 generated routes or discovered files, confirm the set is complete before trusting a pass.
+For generated inputs, follow the [property-testing rules](test-strategy.md#generated-inputs-and-properties)
+for the tested domain, independent assertion and reproducible failing input.
 
 Before changing a function's or an endpoint's contract, search the tests for assertions of the old
 contract. When a test contradicts a deliberate fix, update it and record the reason in the commit or

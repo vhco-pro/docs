@@ -141,6 +141,10 @@ is reset; their history stays in Git and in the Review Log.
 One table with exactly the header `| Criterion | Proof |`. Every criterion ID appears in its first column;
 a cell may list several IDs separated by commas. Proof names a real check: a test, a scenario with a pass
 condition, or a written manual procedure.
+When a criterion describes an invariant across many inputs or operations, consider a generated or
+exhaustive check as described in [Test strategy](test-strategy.md#generated-inputs-and-properties).
+Use the existing Proof cell to state the invariant, input domain, independent expectation and test layer.
+A reviewer can then assess the property and its evidence alongside the other checks.
 
 A proof that judges free text with a pattern lists its must-pass and must-fail examples in the row. A row
 has passed review once a clean pass whose reviewed commit already held the row's current text has no

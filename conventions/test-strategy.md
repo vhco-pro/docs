@@ -44,6 +44,32 @@ image, an upgrade or a browser journey. State that part in the higher test's nam
 - A table of edge cases belongs in a small test. A medium or large test covers one representative
   case of each path that needs the real resource.
 
+## Generated inputs and properties
+
+A property is a rule that holds across a defined input domain or sequence of operations. Consider a
+property-based test for invariants, parsers, transformations, and state transitions with many input
+combinations. For a small finite domain, check every supported value when that fits the test's budget.
+Use the lowest applicable layer. A generated check that uses a real database or browser takes the
+budget of that layer.
+
+- Derive the expected behaviour from the domain contract, a separate reference implementation, or an
+  independently stated invariant. Avoid reproducing the production calculation in the assertion.
+- Generate data across the intended domain, including relevant boundaries and different input shapes.
+  For stateful behaviour, generate sequences of supported operations and check the invariant at the
+  appropriate point in each sequence. Keep expensive resource setup shared and per-case data owned.
+- Use a bounded, reproducible run in the normal test suite. Record the seed or failing input and keep
+  minimized counterexamples in the regression suite. Longer exploration can run separately within a
+  documented budget. A passing run establishes evidence for the inputs it exercised.
+- Retain explicit examples for known boundary cases, prior defects and user-facing contracts that the
+  property does not establish. Generated tests are subject to the same regression and real-system
+  rules in [Testing](testing.md). A count of generated inputs is not a measure of test value by itself.
+
+During spec review, check that the property describes the intended outcome and its domain. During
+implementation review, inspect the oracle, generator diversity, failed-input replay and observed
+runtime. When a property serves as a regression or guard, show the assertion fail against its defect.
+Use the test-value audit to compare additional defects or sampled mutations caught and execution cost
+before expanding the approach across a suite.
+
 ## Shared setup runs once
 
 Expensive shared setup runs once per package or test run, never in per-test setup. This covers
@@ -148,6 +174,10 @@ covers a project.
 - **Quarantine with limits** from Martin Fowler, Software Engineering at Google and Meta's flakiness work: quarantine is
   temporary, owned and visible, and retries never hide a failure.
 - **Mutation evidence** from Google's mutation testing work, as the proof a removed test was redundant.
+- **Generated properties and exhaustive checks** from QuickCheck, empirical property-based testing
+  research and the local vh-adlc and Stackweaver pilot. The pilot compared existing examples and the
+  same new assertions across increasing input counts, and measured the cost of checking a finite
+  domain exhaustively.
 - **Change-based selection** from test selection at scale, kept subordinate to one full run on the
   final change, because even a good selection misses some failures.
 - **Shared setup once and migrations that converge** from a measured adopter suite, where one schema
@@ -207,3 +237,17 @@ small tests; this page asks instead whether each test proves something no lower 
   halves the cost of testing changes while still reporting "over 95% of individual test failures and
   over 99.9% of faulty changes". It backs selecting tests by change, and its misses back the full run
   on the final change.
+
+- [Claessen and Hughes, QuickCheck (ICFP 2000)](https://research.chalmers.se/en/publication/?id=237427)
+  introduced executable properties with automatically generated inputs.
+- [Ravi and Coblenz, An Empirical Evaluation of Property-Based Testing in Python (OOPSLA 2025)](https://cseweb.ucsd.edu/~mcoblenz/assets/pdf/OOPSLA_2025_PBT.pdf)
+  found substantial mutation detection per test in their studied Python suites. It was an observational
+  study and did not measure test authoring or maintenance cost.
+- [Goldstein et al., Property-Based Testing in Practice (ICSE 2024)](https://andrewhead.info/assets/pdf/pbt-in-practice.pdf)
+  interviewed experienced practitioners, identifying both value for complex logic and difficulties
+  in selecting properties, designing generators and judging effectiveness.
+- [Geoffrey Huntley, Automatically verifying software via loops of agony](https://ghuntley.com/agony/)
+  proposes cataloguing the domain invariants before generating checks.
+- [Hillel Wayne, Why Antithesis?](https://antithesis.com/blog/2026/hillel-joins-antithesis/)
+  and [Alperen Keles, Test, Don't (Just) Verify](https://alperenkeles.com/posts/test-dont-verify/)
+  describe trade-offs among generated testing, simulation and formal verification.

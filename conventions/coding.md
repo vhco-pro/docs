@@ -48,6 +48,22 @@ while it runs, so never edit a script a process is executing; change a copy or w
 Stop a process by the PID you recorded when you started it, never with `pkill -f` and a pattern your own
 command line also contains.
 
+## Readability
+
+Keep each function focused on one domain operation. Extract distinct phases when
+they give the reader a useful boundary. Keep a linear sequence together when its
+ordering is part of the contract. Choose names that make the role of a value or
+operation clear in its scope, using the language's established naming idioms.
+
+Handle errors and exceptional cases early. Use guard clauses and loop continuations
+when they make the normal path easier to follow. Preserve cleanup, execution order
+and error behavior. Reuse an existing implementation when it has the same contract.
+
+Review function size, nesting and complexity in context. A metric can identify a
+review candidate. Explain the specific readability concern before proposing a
+refactor, and introduce an abstraction only when it makes the code simpler to
+understand or maintain.
+
 ## Shared components
 
 A repository that publishes a component names the kind it publishes:

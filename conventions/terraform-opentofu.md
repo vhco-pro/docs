@@ -67,6 +67,32 @@ verify examples borrowed from Terraform against the selected OpenTofu version.
 
 Backend-free validation checks configuration structure. Plan tests check fixture behavior.
 
+## Provider API integration without a cloud account
+
+Keep mocked provider tests for module behavior. Add a provider integration test to CI when a local
+emulator supports the resources and API operations used by the module. Establish compatibility with
+the pinned provider version before making the check blocking. For a stateful resource, exercise
+creation, a refresh with an empty plan, a supported update, and cleanup. Assert the resulting resource
+values and an empty state after destruction. Record unsupported operations and keep them in the
+module's documented test coverage.
+
+Use a disposable emulator with a pinned image digest, local state, synthetic credentials and an
+isolated endpoint. Direct the provider's cloud discovery, identity and resource endpoints to the
+emulator. Verify endpoint configuration before applying the fixture. Keep ambient cloud credentials,
+remote backends and host credential stores out of the test. Use a temporary trust file for an
+emulator's TLS certificate and destroy the fixture and emulator when the test ends.
+
+For Azure, [Floci AZ](https://github.com/floci-io/floci-az) provides an emulated Azure Resource
+Manager API. Its [Terraform and OpenTofu configuration guide](https://github.com/floci-io/floci-az/blob/0.20.0/docs/terraform.md)
+describes custom-cloud metadata and TLS. [Azurite](https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite)
+is Microsoft's emulator for Blob, Queue and Table Storage. Select the emulator by the resource
+coverage of the fixture. The [federated credentials module](https://github.com/vhco-pro/terraform-azurerm-federated-credentials)
+is the first catalog example of the Floci AZ ARM lifecycle test.
+
+Report mocked, emulated and real-cloud verification independently. A real subscription is needed to
+verify Azure's actual token exchange, quotas, policy, permissions and workload behavior. Run real
+cloud tests using the authorized deployment path, with disposable resources and verified cleanup.
+
 ## Local checks and GitHub Actions
 
 Follow the [shared infrastructure checks](delivery.md#infrastructure-checks) for local commands,

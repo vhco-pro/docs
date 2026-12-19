@@ -42,8 +42,9 @@ and follow the task routes there before implementation.
 
 For all code, read conventions/coding.md at that revision.
 To specify, plan or implement a feature, read conventions/feature-documents.md.
-For Go, also read conventions/go.md; for images, conventions/containers.md;
-for CI and releases, conventions/delivery.md and knowledge/shared-delivery.md.
+For Go, also read conventions/go.md. For Rust, read conventions/rust.md.
+For images, read conventions/containers.md.
+For CI and releases, read conventions/delivery.md and knowledge/shared-delivery.md.
 For TypeScript, read conventions/typescript.md; for React, also read conventions/react.md,
 including when specifying or reviewing those parts of a feature.
 For PHP, read conventions/php.md, including when specifying or reviewing a PHP feature.
@@ -158,7 +159,7 @@ when preparing or reviewing its README.
 1. Verify every selected page exists at the pinned revision.
 2. Ask the agent to name the coding and task-specific pages it read.
 3. Have it identify a relevant rule, such as scripts outside YAML or the actual
-   Go template, before it changes files.
+   Go or Rust template, before it changes files.
 4. Run the repo's checks and review exceptions. A new pointer does not prove the
    existing code is compliant.
 5. Confirm `gh repo view OWNER/NAME --json deleteBranchOnMerge` reports `true`,

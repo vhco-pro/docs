@@ -39,6 +39,8 @@ outside users, and the workflow can publish results only for a public repository
 
 Pin both workflows to a full commit SHA as [delivery](delivery.md#pinning-and-updates) requires.
 Read the selected workflow for its inputs and the permissions its caller must grant.
+The [Rust template](rust.md#repository-security) currently supplies a local reusable
+Rust CodeQL workflow while reusing the organization Actions CodeQL and Scorecard workflows.
 
 ## Private repositories
 

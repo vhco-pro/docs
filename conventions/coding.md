@@ -162,4 +162,4 @@ check every path when the code has more than one that does the same job.
 Explain changes and their verification in the PR. Use Conventional Commits as
 defined in [delivery](delivery.md). Credit no AI assistant: no trailer, footer or credit line in
 commits, PRs, issues or documents. Read
-[Go](go.md) or [containers](containers.md) when they apply.
+[Go](go.md), [Rust](rust.md) or [containers](containers.md) when they apply.

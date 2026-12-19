@@ -16,6 +16,9 @@ existing `michielvha` components keep working and move later. The rules for buil
 | Need | Authoritative repository | Boundary |
 | --- | --- | --- |
 | Start a Go application | [michielvha/template-go-app](https://github.com/michielvha/template-go-app) | Template files are a starting point; apply the bootstrap guide. |
+| Start a Rust application | [vhco-pro/template-rust-app](https://github.com/vhco-pro/template-rust-app) | Working CLI and caller workflows. Follow the [Rust bootstrap guide](../guides/bootstrap-rust-project.md). |
+| Install an exact Rust toolchain | [vhco-pro/setup-rust-action](https://github.com/vhco-pro/setup-rust-action) | Checksum-verified Rustup and the caller's pinned toolchain. The Rust CI action calls it. |
+| Check Rust source | [vhco-pro/rust-ci-action](https://github.com/vhco-pro/rust-ci-action) | Owns the common Rust source and repository checks on Linux x86_64. |
 | Compute a version and tag | [michielvha/gitversion-tag-action](https://github.com/michielvha/gitversion-tag-action) | The selected action ref and its bundled/custom GitVersion config decide behavior. |
 | Check Go source | [michielvha/go-ci-action](https://github.com/michielvha/go-ci-action) | The new pilot action owns blocking Go CI checks. Shared workflows compose it; they do not duplicate its commands. |
 | Install a pinned PowerShell | [vhco-pro/setup-pwsh-action](https://github.com/vhco-pro/setup-pwsh-action) | Checksum-verified PowerShell put first on `PATH`; the PowerShell actions call it, so consumers rarely need it directly. |
@@ -28,6 +31,7 @@ existing `michielvha` components keep working and move later. The rules for buil
 | Tag and publish a GitHub Release for a repository whose tag is the release | [vhco-pro/gh-release-workflow](https://github.com/vhco-pro/gh-release-workflow), composing [vhco-pro/gh-release-action](https://github.com/vhco-pro/gh-release-action) | Tests run first; copy its example folder. Replaces `reusable-release.yml` in `vhco-pro/.github`. Since `v0.2.0` the action's `files` input attaches files when it creates the Release, for a repository that publishes artifacts from a tag. |
 | Tag after checks, with labelled PR previews | [vhco-pro/version-workflow](https://github.com/vhco-pro/version-workflow) | Decides when a run tags and calls `gitversion-tag-action`; copy its example folder. |
 | Check and publish a Go release for an exact tag | [vhco-pro/go-release-workflow](https://github.com/vhco-pro/go-release-workflow) | Composes `go-ci-action` and `goreleaser-action`; one example folder per arrangement. |
+| Check, build and publish Rust binaries for an exact tag | [vhco-pro/rust-release-workflow](https://github.com/vhco-pro/rust-release-workflow) | Rechecks the tagged source, builds on native targets, assembles and optionally signs and publishes assets. |
 | Reuse org workflows | [vhco-pro/.github](https://github.com/vhco-pro/.github) | CodeQL and Scorecard workflows under `.github/workflows/`; discover the actual file before pinning it. [Repository security](../conventions/repository-security.md) says which repositories use them. |
 
 These are source locations, not a promise that their default branches already
@@ -59,8 +63,9 @@ cover transitive actions but have no documented Renovate support, so SHA pins wi
 Every repository that publishes artifacts from a tag, in any language, runs a language CI action on
 branch pushes, tags `main` with `version-workflow` and publishes from a tag-triggered release workflow.
 Actions and reusable workflows, whose tag is itself the release, release through
-`gh-release-workflow`. The [tag-driven Go](tag-driven-go-releases.md) and
-[tag-driven PowerShell](tag-driven-pwsh-releases.md) releases are the two implementations.
+`gh-release-workflow`. The [tag-driven Go](tag-driven-go-releases.md),
+[tag-driven Rust](tag-driven-rust-releases.md), and [tag-driven PowerShell](tag-driven-pwsh-releases.md)
+implementations use this contract for artifact delivery.
 
 The shared release design uses GitVersion once, pushes only an exact version
 tag, and renders Conventional Commit notes with verified `git-cliff`. A public
@@ -84,6 +89,12 @@ GitVersion tag, and GoReleaser actions through `version-workflow` and
 scripts. A branch publishes a prerelease only while its open PR has the
 `release:preview` label. The release-only GoReleaser action is v2, a major
 that existing v1 consumers adopt deliberately.
+
+The [tag-driven Rust release](tag-driven-rust-releases.md) composes
+`setup-rust-action`, `rust-ci-action`, the existing `version-workflow` and
+`rust-release-workflow`. Start from the complete Rust template caller files.
+The release workflow currently uses an explicit helper reference that must match its
+workflow SHA, and the template checks that pair before CI.
 
 The [Cloudflare Worker email pattern](cloudflare-worker-email.md) uses a
 shared CI action and release workflow to publish one version for multiple

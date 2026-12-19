@@ -14,6 +14,7 @@ Agents read [AGENTS.md](AGENTS.md). Humans and agents use these task routes:
 | Change code or scripts | [Coding](conventions/coding.md) |
 | Write or check a shell script | [Bash and shell scripts](conventions/bash.md) |
 | Write Go | [Go](conventions/go.md) |
+| Specify, write, test or review Rust | [Rust](conventions/rust.md) |
 | Build, test or review Swift code | [Swift](conventions/swift.md) |
 | Specify, write or review PHP | [PHP](conventions/php.md) |
 | Specify, write, review or check Terraform or OpenTofu | [Terraform and OpenTofu](conventions/terraform-opentofu.md) |
@@ -33,12 +34,13 @@ Agents read [AGENTS.md](AGENTS.md). Humans and agents use these task routes:
 | Research React behavior or review React performance | [Use upstream React skills](guides/use-react-skills.md) |
 | Build a container | [Containers](conventions/containers.md) and the [shared Docker security profile](knowledge/container-release.md) |
 | Write or change a GitHub action or workflow | [GitHub Actions](conventions/github-actions.md) and the components in [shared delivery](knowledge/shared-delivery.md) |
-| Change CI, dependencies, or releases | [Delivery](conventions/delivery.md), [managed dependency updates](knowledge/managed-renovate.md), [shared delivery](knowledge/shared-delivery.md), the [Go release pilot](knowledge/tag-driven-go-releases.md), and [PowerShell releases](knowledge/tag-driven-pwsh-releases.md) |
+| Change CI, dependencies, or releases | [Delivery](conventions/delivery.md), [managed dependency updates](knowledge/managed-renovate.md), [shared delivery](knowledge/shared-delivery.md), the [Go release pilot](knowledge/tag-driven-go-releases.md), [Rust releases](knowledge/tag-driven-rust-releases.md), and [PowerShell releases](knowledge/tag-driven-pwsh-releases.md) |
 | Deploy a static site to Cloudflare from a pipeline | [Cloudflare static sites](conventions/cloudflare-static-sites.md) and the [complete pipeline example](examples/cloudflare-static/README.md) |
 | Run iOS checks or use a private hosted Mac with Codemagic | [Remote macOS development with Codemagic (draft)](conventions/codemagic-remote-macos.md) |
 | Set up Dependabot alerts, secret scanning, CodeQL or Scorecard | [Repository security](conventions/repository-security.md) |
 | Choose hosting, service exposure or domain names | [Hosting and domains](knowledge/hosting-and-domains.md) |
 | Bootstrap a new Go application | [Bootstrap a Go project](guides/bootstrap-go-project.md) |
+| Bootstrap a new Rust application | [Bootstrap a Rust project](guides/bootstrap-rust-project.md) |
 | Host a Claude Code Remote Control bridge, or let its sessions use the host's browser | [Claude Code Remote Control hosts](knowledge/claude-remote-control-hosts.md) |
 | Apply these conventions to an existing repo | [Onboard a repository](guides/onboard-a-repository.md) |
 | Evaluate one chat client for remote coding agents | [Remote coding-agent interfaces](knowledge/remote-coding-agents.md) and the [pilot guide](guides/pilot-remote-coding-agents.md) |

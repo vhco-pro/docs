@@ -26,6 +26,7 @@ pointers here, not copies of these instructions.
    [React](conventions/react.md) for React work, including specification and review.
    Read [HTTP API](conventions/http-api.md) when designing or changing an HTTP API.
    Read [PHP](conventions/php.md) for PHP work, including specification and review.
+   Read [Rust](conventions/rust.md) before specifying, writing, testing or reviewing Rust code.
    Read [Swift](conventions/swift.md) before building, testing or reviewing Swift code.
    Read [Bash and shell scripts](conventions/bash.md) before writing or checking shell scripts.
    Read [repository security](conventions/repository-security.md) before changing a secret scan or its coverage.
@@ -44,7 +45,9 @@ pointers here, not copies of these instructions.
    the required [terminal output standard](conventions/terminal-output.md).
 3. For a new Go application, follow the
    [bootstrap guide](guides/bootstrap-go-project.md). Start from the actual
-   `michielvha/template-go-app`, not an invented scaffold.
+   `michielvha/template-go-app`, not an invented scaffold. For a new Rust application,
+   follow the [Rust bootstrap guide](guides/bootstrap-rust-project.md) and use
+   `vhco-pro/template-rust-app`.
 4. For a consumer repo, follow the [onboarding guide](guides/onboard-a-repository.md).
 5. To specify, plan, implement or ship a feature, follow the
    [feature-document standard](conventions/feature-documents.md) and

@@ -21,6 +21,27 @@ any `toolchain` directive, local tooling, and CI compatible. Resolve an actual
 supported stable release when bootstrapping; do not copy a stale version from
 this documentation.
 
+## Readability
+
+Apply the [shared readability guidance](coding.md#readability) using Go idioms.
+Keep domain logic in focused functions and prefer direct control flow with early
+error returns. Keep related concerns together in the repository's package layout.
+Introduce packages for clear namespaces or independent domains. Start with concrete
+types and introduce new interfaces at the consumer when it needs interchangeable
+implementations.
+
+Use domain-specific names when a reader needs them to understand a value.
+Conventional short names such as `i`, `err`, `ctx` and method receivers remain
+appropriate in clear local scopes. Give names more context as their scope grows.
+A name such as `data` or `item` needs a more specific name when its role is unclear.
+
+Treat `gocognit`, `nestif` and `funlen` as optional review signals. Start with
+report-only checks, calibrate them against the repository's code and review the
+findings before adopting a gate. Go has no fixed function length limit. A longer
+linear function can be easier to read than deeply nested code or a chain of tiny
+helpers. See the [Go code review guidance](https://go.dev/wiki/CodeReviewComments)
+and [spf13's Go skill](https://github.com/spf13/go-skills).
+
 ## Tests
 
 Use table-driven cases and `t.Run` where several inputs exercise the same behavior. Put a package's

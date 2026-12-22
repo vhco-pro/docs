@@ -248,8 +248,9 @@ EVIDENCE: <file:line, command and output, or quote>
 PROPOSAL: <one or two sentences>
 ```
 
-A spec review is one advisory pass. It reviews the whole document once and rates each finding `should-fix`
-or `nit` by the consequences below, never `blocking`: a finding those definitions call blocking is rated
+A spec review is one advisory pass. The first one reviews the whole document. A later one, after a normative
+revision or when the owner asks for it, is a scoped re-review as described below. Each rates its findings
+`should-fix` or `nit` by the consequences below, never `blocking`: a finding those definitions call blocking is rated
 `should-fix` and listed first. The reviewer receives the document's stated limits and Deferred entries and
 does not raise them again, except a limit or entry that leaves an always-blocking defect, makes a criterion
 unmeetable or excludes a case the goal names, which it raises as `should-fix` with the limit quoted in
@@ -257,24 +258,39 @@ unmeetable or excludes a case the goal names, which it raises as `should-fix` wi
 open question under the plausible-choice rule, and reports every finding's disposition to the owner:
 applied, stated limit, deferred, or declined with a reason. The owner accepts the resulting commit, with the
 answers folded in, without another review. A normative revision after acceptance gets one advisory review of
-its diff before the owner accepts it again.
+the earlier fixes and its diff before the owner accepts it again.
+
+Before each review and before asking for acceptance, the author searches the document for every place that
+states a rule, limit, default, ID or term the revision changed, and makes them agree in the same commit. The
+author also checks the format: `vh-adlc lint`, the paths in `covers` and the frontmatter.
+
+A spec reviewer checks the document's factual claims first and keeps its findings within these limits:
+
+- Failure paths: it asks about concurrent requests, partial failure, retry or replay, and upgrade or rollback
+  only where the path reaches authorization, a credential or secret, the tenant boundary, data loss or the
+  feature's stated goal. When the source leaves it unsure whether a path does, it raises a should-fix
+  finding. Any other path is at most one nit that proposes a stated limit, never a mechanism, a
+  criterion or a proof.
+- Proof: for each criterion with its Test Plan row, it asks whether a correct implementation can fail it and
+  whether a wrong one can pass it.
+- Format: it returns no finding on whether `covers` is complete, on frontmatter, or on the shape of the Review
+  Log, its rows or its records.
 
 Rate each finding by its consequence. This is severity by consequence: what the finding would do to the
 product the repository describes in the `## Product profile` section of its root `AGENTS.md`, which says
 what the product is, who uses it, its stage, and what is at stake. Without a product profile, rate as for
 production software with users whose data matters.
 
-- blocking: a stated fact is false and that changes what is built, what a proof checks or how the
-  binary reads the document; an implementer following the document would build something that does not
-  solve the stated problem; a criterion cannot be met; a proof fails a correct implementation or cannot
-  be executed; a concrete failure that a user, tenant or operator of the profiled product would plausibly
-  hit, with serious harm; or an always-blocking defect.
-- should-fix: a concrete failure that the profiled product's users would plausibly hit, with limited
-  harm; two careful implementers would build things whose difference a user or operator would notice; or
+- blocking: an always-blocking defect, a criterion that a correct implementation cannot meet, or a proof that
+  a correct implementation fails or that cannot be executed.
+- should-fix: a stated fact is false and that changes what is built or what a proof checks; an implementer
+  following the document would build something that does not solve the stated problem; a concrete failure that
+  the profiled product's users would plausibly hit, on a path the limits above cover; two careful implementers would build things whose difference a user or operator would notice; or
   a proof could pass on a wrong implementation, except widening a free-text pattern row that has passed
   review to catch more wrong output, which is a nit (see [Test plan](#test-plan)).
 - nit: wording, style, redundancy, or a citation slip that changes nothing an implementer builds or a
-  proof checks, or an undefined path that nobody using the profiled product would plausibly hit. Widening
+  proof checks, or an undefined path outside the limits above, or one that nobody using the profiled product
+  would plausibly hit. Widening
   a free-text pattern row that has passed review to catch more wrong output is also a nit.
 
 An always-blocking defect is blocking on every product, whatever its profile: a security defect lets
@@ -289,15 +305,18 @@ An author may answer a finding with a stated limit instead of a new mechanism: a
 other change. It is the author's call, unless the limit excludes a case the goal, a criterion or a
 behavior Scope promises names; then it is an open question. A later pass does not raise the substance of a
 stated limit again, unless the limit leaves an always-blocking defect, makes a criterion unmeetable or
-leaves the stated problem unsolved; then the finding is raised and its `EVIDENCE` quotes the limit.
+leaves the stated problem unsolved; then the finding is raised and its `EVIDENCE` quotes the limit. The first
+two are blocking and the third is should-fix.
 
-A spec review after the first is a scoped re-review: it covers the document diff since the previous spec
-review and every section that states a rule, ID or term the diff changes, and outside that scope it
-reports only findings the definitions above call blocking. The previous spec review is the latest spec review row whose commit is an
-ancestor of the reviewed commit, acceptance rows aside. The pass is full when there is no previous spec
-review, or when a `covers` path outside the document or a docs pin bridge file changed between the two
-reviewed commits; a bridge file is one a repository pins its conventions revision in, such as
-`AGENTS.md`.
+A spec review after the first is a scoped re-review. It checks that the fix for each finding of the previous
+spec review holds, and that what changed since then introduced no false statement and no contradiction with
+the rest of the document. What changed is the document diff and any change to a `covers` path outside the
+document or to a docs pin bridge file, a file a repository pins its conventions revision in, such as
+`AGENTS.md`. On text and behavior that did not change, it raises only an always-blocking defect. It leaves a
+finding that was not applied to the author and the owner, except an always-blocking defect that is still
+there and any other `blocking` finding with neither a fix nor a stated limit or Deferred entry. The previous spec review is the latest spec review row whose commit is an
+ancestor of the reviewed commit, acceptance rows aside. The pass is full only when there is no previous spec
+review.
 
 A nit on the normative baseline never causes a revision on its own. When the author applies a pass's
 blocking or should-fix findings to the baseline, the same commit fixes every nit of that pass, in any
@@ -334,7 +353,7 @@ was not observed. A passing subset never upgrades a composite criterion.
 ## Acceptance
 
 1. Fold the owner's answers into the document and commit. Call that commit X.
-2. Run one independent advisory spec review at X. The author applies the findings it agrees with in one
+2. Run one independent advisory spec review at X, scoped when the document has had one before. The author applies the findings it agrees with in one
    revision, folds in the owner's answers to any open questions, and reports every finding's disposition.
 3. The owner accepts the resulting commit in session.
 4. Append the acceptance row naming that review, at the accepted commit.

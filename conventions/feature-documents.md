@@ -205,18 +205,25 @@ answered, not that none was asked.
 ## Allowed lines
 
 Four sections hold lines the gates read, so a line written slightly differently would drop out unnoticed. In these
-sections a list item, heading, table row or quotation that starts a line, and a checkbox at any indentation, must
-be one of the allowed lines. The gate refuses any other and names its line.
+sections every list item, heading, table row and quotation, and every line that starts with a checkbox, must be one of
+the allowed lines. The gate refuses any other and names its line.
 
 | Section | Allowed lines |
 | --- | --- |
 | Acceptance Criteria | Criteria |
-| Tasks | Tasks, and headings of level three or lower |
-| Open Questions | Either text that starts with `None`, or questions, each followed by its text, lists and tables |
-| Review Log | The one table, with a well-formed row per review pass and per acceptance, and at most one `### R-<n>` subsection per review that has a row |
+| Tasks | Tasks, and headings of level three or lower without a checkbox |
+| Open Questions | Either text that starts with `None`, or questions, each followed by its text, lists without a checkbox, tables and quotations |
+| Review Log | The one table and the `### R-<n>` headings |
 
-Plain paragraphs are allowed everywhere, and so are indented lines without a checkbox. Fenced blocks and stored
-review records are not checked. A criterion or question written as a plain paragraph is therefore not found; write
+A line indented by two spaces or more without a checkbox belongs to the item above it when the nearest line above that
+starts at the margin is an allowed item of that section. Below a paragraph such a line is checked like any other.
+
+In the Review Log every row has as many cells as the header, acceptances included; write a pipe inside a cell as `\|`.
+Its review ID, kind, commit and isolation match the rules block. A review has one row, acceptances aside, and at most
+one `### R-<n>` subsection, which needs that row.
+
+Plain paragraphs are allowed everywhere. Fenced blocks are not checked, and neither is stored review text, which exists
+only below the Review Log heading. A criterion or question written as a plain paragraph is therefore not found; write
 each in its own form.
 
 ## Deferred
@@ -383,9 +390,11 @@ was not observed. A passing subset never upgrades a composite criterion.
 
 A request to investigate or draft is not permission to build, and an issue comment never changes a
 status. Changes on the default branch alone need no new spec review; the acceptance holds while the
-normative baseline is unchanged. Once a text is accepted, a changed text needs a newer spec review that read the
-change, or a later state of it, before the feature moves on. That review's findings can then be applied and the
-result accepted without another one.
+normative baseline is unchanged. Once a text is accepted, a changed text needs a newer spec review before the
+feature moves on, and that review must have read a text other than the accepted one. Its findings can then be applied
+and the result accepted without another one. The gate cannot tell whether the accepted text is the reviewed one with
+its findings applied, so compare it with the commit the review read before you accept. A review of uncommitted work, or
+one whose Commit cell is not a commit ID, does not count. A review whose commit no longer exists counts by its number.
 
 ## Rules
 
@@ -477,7 +486,7 @@ unreachable reviewed commit is stale.
 | `test_plan_complete` | Every criterion ID appears in the Test Plan table |
 | `spec_review_fresh` | The latest spec review exists and is not stale |
 | `spec_review_clean` | The latest spec review is well formed and has no blocking finding, or is exactly `NO FINDINGS` |
-| `revision_reviewed` | Every acceptance has the document's normative baseline; or, against the last acceptance that has another one, the latest spec review is newer than the review it names and read a changed baseline. An acceptance whose commit is gone counts as having another baseline |
+| `revision_reviewed` | Every acceptance has the document's normative baseline; or, against the last acceptance that has another one, the latest spec review is newer than the review it names, reviewed a commit, and read a baseline other than that one. An acceptance whose commit is gone counts as having another baseline, and a review whose commit is gone as having read another one |
 | `accepted` | The latest acceptance row names a clean spec review whose commit has the current normative baseline |
 | `tasks_populated` | At least one line matches `task_line` |
 | `tasks_open` | At least one task is unticked |

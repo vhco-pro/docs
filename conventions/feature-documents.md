@@ -133,7 +133,8 @@ tracker:
       Residual: https://github.com/OWNER/REPO/issues/43
 ```
 
-A residual needs the owner's decision. On a normative revision, every criterion tick, evidence line and residual
+A residual needs the owner's decision. A feature is not complete on residuals alone: at least one criterion is
+ticked with evidence and `met` in the latest implementation review. On a normative revision, every criterion tick, evidence line and residual
 is reset; their history stays in Git and in the Review Log.
 
 ## Test plan
@@ -165,7 +166,8 @@ spec review and fix the document, rather than reaching for a stronger model.
 
 One commit per task. Each names the file it touches, a done condition that is a test or check, and the
 criteria it advances. Order by dependency, failing test first. Re-planning keeps checked tasks and changes
-only the unchecked tail; new requirements get new task IDs.
+only the unchecked tail; new requirements get new task IDs. A feature with an unticked task is not complete: do
+the task, or re-plan and remove it when it is no longer needed.
 
 ## Open questions
 
@@ -199,6 +201,31 @@ criterion.
 
 An answered question is folded into the document and removed. "None." means every question has been
 answered, not that none was asked.
+
+## Allowed lines
+
+Four sections hold lines the gates read, so a line written slightly differently would drop out unnoticed. In these
+sections every list item, heading, table row and quotation, and every line that starts with a checkbox, must be one of
+the allowed lines. The gate refuses any other and names its line. The one-letter label of a link that the document
+defines is not a checkbox, except `[x]` in a list. Text underlined with `=` or `-` is a heading.
+
+| Section | Allowed lines |
+| --- | --- |
+| Acceptance Criteria | Criteria |
+| Tasks | Tasks, and headings of level three or lower without a checkbox |
+| Open Questions | Either text that starts with `None`, or questions, each followed by its text, lists without a checkbox, tables and quotations |
+| Review Log | The one table and the `### R-<n>` headings |
+
+A line indented by two spaces or more without a checkbox belongs to the item above it when the nearest line above that
+starts at the margin is an allowed item of that section. Below a paragraph such a line is checked like any other.
+
+In the Review Log every row has as many cells as the header, acceptances included; write a pipe inside a cell as `\|`.
+Its review ID, kind, commit and isolation match the rules block. A review has one row, acceptances aside, and at most
+one `### R-<n>` subsection, which needs that row.
+
+Plain paragraphs are allowed everywhere. Fenced blocks are not checked, and neither is stored review text, which exists
+only below the Review Log heading. A criterion or question written as a plain paragraph is therefore not found; write
+each in its own form.
 
 ## Deferred
 
@@ -330,6 +357,9 @@ sections outside the normative baseline may be applied at any time, because it d
 stale. A nit left unapplied stays in the document until a later revision touches it or the owner asks for
 one.
 
+The latest review of a kind is the one with the highest number, wherever its row stands, and the latest acceptance
+is the one of the review with the highest number.
+
 Only the reviews that still decide something must be in record form: the latest spec review, the latest
 implementation review, and the review the latest acceptance row names. Older subsections, including
 earlier acceptances, are history.
@@ -361,12 +391,20 @@ was not observed. A passing subset never upgrades a composite criterion.
 
 A request to investigate or draft is not permission to build, and an issue comment never changes a
 status. Changes on the default branch alone need no new spec review; the acceptance holds while the
-normative baseline is unchanged.
+normative baseline is unchanged. Once a text is accepted, a changed text needs a newer spec review before the
+feature moves on, and that review must have read a text other than the accepted one. Its findings can then be applied
+and the result accepted without another one. The gate cannot tell whether the accepted text is the reviewed one with
+its findings applied, so compare it with the commit the review read before you accept. A review of uncommitted work, or
+one whose Commit cell is not a commit ID, does not count. A review whose commit no longer exists counts by its number.
+A renamed document is compared under the name Git finds for it at the accepted commit. When Git finds none, or more than
+one feature document left its path since, the newer review must have read exactly the current text.
 
 ## Rules
 
 `vh-adlc` reads this block at the pinned revision. Exactly one block with this info string exists on this
-page.
+page. A binary refuses a block that names a condition it does not know, so update the vh-adlc plugin before you
+move a pin to a revision with a new condition. `lines_known`, `revision_reviewed`, `tasks_done` and
+`criterion_met` need a binary that has them; an older one answers `rules-condition-unknown`.
 
 ```yaml vh-adlc-rules
 schema: 1
@@ -409,14 +447,16 @@ record_severity: '^SEVERITY: (blocking|should-fix|nit)$'
 record_no_findings: '^NO FINDINGS$'
 local_format_declaration: '^Feature document format: local$'
 gates:
-  planned: [no_open_questions, test_plan_complete, spec_review_clean, accepted, on_feature_branch_if_set]
-  in-progress: [no_open_questions, test_plan_complete, spec_review_clean, accepted, tasks_populated, on_feature_branch_if_set]
-  complete: [no_open_questions, test_plan_complete, spec_review_clean, accepted, all_met, impl_review_fresh, impl_review_clean, feature_tree_clean, on_feature_branch_if_set]
+  planned: [lines_known, no_open_questions, test_plan_complete, spec_review_clean, revision_reviewed, accepted, on_feature_branch_if_set]
+  in-progress: [lines_known, no_open_questions, test_plan_complete, spec_review_clean, revision_reviewed, accepted, tasks_populated, on_feature_branch_if_set]
+  complete: [lines_known, no_open_questions, test_plan_complete, spec_review_clean, revision_reviewed, accepted, tasks_done, all_met, criterion_met, impl_review_fresh, impl_review_clean, feature_tree_clean, on_feature_branch_if_set]
 next:
+  - { status: [draft, planned, in-progress], when: not lines_known, do: spec }
   - { status: [draft, planned, in-progress], when: not no_open_questions, do: owner decision }
   - { status: [draft, planned, in-progress], when: not on_feature_branch_if_set, do: owner decision }
   - { status: [draft, planned, in-progress], when: not test_plan_complete, do: spec }
   - { status: [draft, planned, in-progress], when: not spec_review_clean, do: spec review }
+  - { status: [draft, planned, in-progress], when: not revision_reviewed, do: spec review }
   - { status: [draft, planned, in-progress], when: not accepted, do: owner acceptance }
   - { status: draft, do: spec }
   - { status: planned, when: not tasks_populated, do: tasks }
@@ -426,6 +466,7 @@ next:
   - { status: in-progress, when: not impl_review_fresh, do: review }
   - { status: in-progress, when: not impl_review_clean, do: tasks }
   - { status: in-progress, when: not all_met, do: tasks }
+  - { status: in-progress, when: not criterion_met, do: owner decision }
   - { status: in-progress, do: ship }
   - { status: [blocked, parked], do: owner decision }
   - { status: [complete, abandoned, superseded, archived], do: none }
@@ -443,15 +484,19 @@ unreachable reviewed commit is stale.
 
 | Condition | Holds when |
 | --- | --- |
+| `lines_known` | Every line that [Allowed lines](#allowed-lines) checks is one of the allowed lines |
 | `no_open_questions` | No line in Open Questions matches `open_question` |
 | `test_plan_complete` | Every criterion ID appears in the Test Plan table |
 | `spec_review_fresh` | The latest spec review exists and is not stale |
 | `spec_review_clean` | The latest spec review is well formed and has no blocking finding, or is exactly `NO FINDINGS` |
+| `revision_reviewed` | Every acceptance has the document's normative baseline; or, against the last acceptance that has another one, the latest spec review is newer than the review it names, reviewed a commit, and read a baseline other than that one. An acceptance whose commit is gone counts as having another baseline, and a review whose commit is gone as having read another one. When the accepted commit does not have the document under a name Git finds with certainty, that review must have read exactly the current baseline |
 | `accepted` | The latest acceptance row names a clean spec review whose commit has the current normative baseline |
 | `tasks_populated` | At least one line matches `task_line` |
 | `tasks_open` | At least one task is unticked |
+| `tasks_done` | No task is unticked |
 | `on_feature_branch_if_set` | The document has no `branch`, or the current branch equals it |
 | `all_met` | Every criterion is ticked with evidence, or unticked with a residual |
+| `criterion_met` | At least one criterion is ticked with evidence and `met` in the latest implementation review |
 | `impl_review_fresh` | The latest implementation review exists and is not stale |
 | `impl_review_clean` | That review has exactly one record per current criterion with its exact text, and each is `met` or residualised |
 | `feature_tree_clean` | No staged, unstaged or untracked change matches `covers`, apart from the document itself |

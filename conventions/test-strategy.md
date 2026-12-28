@@ -100,8 +100,8 @@ timeouts for each test size; the per-test budgets are this page's choice.
   move the test to the layer whose budget fits, with the reason recorded.
 - Report setup time separately from test time, per package, so a slow per-test setup shows as setup
   cost. A suite that only reports its total hides a 15 second setup repeated 400 times.
-- Measure on CI's hardware, uncached, and record the numbers with the date, so growth is visible
-  between runs. Raise a budget only with the measurement and the reason in the change.
+- Measure uncached in the environment where the check normally runs and record the hardware,
+  numbers and date. Raise a budget only with the measurement and the reason in the change.
 - Keep the runner's timeout above the budget, never as the budget. A package that reaches its
   runner's timeout is already a defect.
 
@@ -150,8 +150,25 @@ tests that name the changed code. Then run the full suite once on the final chan
 it ships. [Coding](coding.md#tests-and-changes) covers how to iterate on a long suite between those
 two runs.
 
-A selection that skips tests is a speed-up, not evidence. Only the full run on the final commit is
-evidence that the change is ready.
+A selection helps with iteration. Record the full suite's result on the final commit and record
+each required rehearsal separately.
+
+## Run full rehearsals on demand
+
+Keep automatic PR checks focused on fast, reliable signals that catch integration failures
+before merge. Choose those checks for the repository's normal delivery path and verify that
+developers can reproduce them locally.
+
+Give migration rehearsals, cross-version compatibility checks and other expensive integration
+fixtures a documented local entry point, such as `make test-migration`. Run the check when a
+change affects the behavior it proves, or when preparing the release or guide that relies on it.
+Record the command, versions, commit and result with the change. Use disposable fixtures and
+clean them up after each run.
+
+A hosted rehearsal needs a concrete reason, such as a supported platform or deployment
+environment that the local check cannot reproduce. Run it on demand or at the delivery stage
+that needs the evidence. Make it an automatic PR check only when its result is required for
+the normal merge decision and the suite fits the repository's verification budget.
 
 ## Enforcement
 

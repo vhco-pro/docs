@@ -235,7 +235,9 @@ will propose its next version.
 GitHub-hosted runners are free for public repositories, but private repositories spend a limited
 budget of Actions minutes. A repository's visibility decides where its CI runs.
 
-- **Public repositories run CI on GitHub.** Push and PR triggers stay as the repository needs them.
+- **Public repositories run CI on GitHub.** Keep automatic checks focused on the normal delivery
+  path. Use the [test strategy](test-strategy.md#run-full-rehearsals-on-demand) to choose when
+  migration, compatibility and other expensive rehearsals run.
 - **Private repositories run CI on the developer's machine.** One read-only command, such as
   `make verify`, runs every check the hosted workflows would run: formatting, linting of whole modules,
   tests, builds and the secret scan. It reports problems and fixes nothing, so a local pass predicts a

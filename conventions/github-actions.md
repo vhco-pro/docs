@@ -51,9 +51,20 @@ Keep logic out of YAML, where it can be neither tested nor read in one place.
   `$GITHUB_ENV`. An output shows where a value comes from, while an environment write silently changes
   every later step in the job, which also makes it an injection path.
 
-Tools are installed by setup actions or verified downloads, not baked into a runner image. These
-repositories use GitHub-hosted runners, whose images they do not control and whose preinstalled
-versions drift. If they ever run their own runner images, revisit this.
+Use pinned setup actions or verified downloads on GitHub-hosted runners. The tools supplied by
+the runner image can change independently of the workflow.
+
+### Reuse tools on self-hosted runners
+
+When a workflow supports self-hosted runners, the setup component checks for an existing tool
+before downloading it. Reuse an executable or cached artifact only after verifying its identity
+against the approved release and platform. Check the pinned executable checksum for a binary
+on PATH, the archive checksum for a cached download or the image digest for a container.
+
+Use the same pinned install path when the tool is missing, incompatible or fails verification.
+Keep that fallback available for a fresh runner and keep the setup action responsible for the
+pin, verification and selection. Check both paths and confirm that a mismatch selects the
+verified install before the workflow runs the tool.
 
 ## Security
 
@@ -130,6 +141,8 @@ versions drift. If they ever run their own runner images, revisit this.
   `required` is not enforced; composite inputs; `action.yml` keys.
 - [About custom actions](https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions):
   Docker actions run only on Linux; JavaScript actions ship their dependencies.
+- [GitHub Actions runner context](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#runner-context)
+  documents how to distinguish self-hosted and GitHub-hosted jobs.
 - [Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use): intermediate
   environment variables, least-privilege tokens, `pull_request_target` and `workflow_run`, OIDC.
 - [Reuse workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows): secrets

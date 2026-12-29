@@ -21,6 +21,24 @@ any `toolchain` directive, local tooling, and CI compatible. Resolve an actual
 supported stable release when bootstrapping; do not copy a stale version from
 this documentation.
 
+## Command-line interfaces
+
+Use the standard library for a single operation, an environment-driven action
+helper or a flat set of operations with straightforward arguments. Use
+[`flag.FlagSet`](https://pkg.go.dev/flag#FlagSet) if the tool needs flags. For
+example, a release action can invoke `package`, `publish` and `cleanup` with
+inputs supplied by the workflow.
+
+Choose [Cobra](https://cobra.dev/docs/) when a human-facing command tree benefits
+from generated help, shell completion or flags shared across subcommands. Base
+the choice on the interface people use. A small public CLI can keep the standard
+library when its help and argument parsing stay simple.
+
+Keep argument parsing and command wiring in the entry point. Put the work in
+packages that can be tested independently. Preserve existing commands, flags
+and exit codes when changing the parser, and follow the
+[terminal output standard](terminal-output.md) for user-facing output.
+
 ## Readability
 
 Apply the [shared readability guidance](coding.md#readability) using Go idioms.

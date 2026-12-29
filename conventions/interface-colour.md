@@ -52,6 +52,9 @@ in the content.
 
 ## Colour is never the only signal
 
+For code values and provider identities in side panels, follow the
+[detail inspector guidance](../guides/use-frontend-design-skills.md#style-detail-inspectors).
+
 Pair every coloured state with a label or icon that carries the same meaning: a red status badge
 also says "Failed". Links and other controls look interactive through underline, shape, an icon or
 a hover change, without depending on hue alone. Check the contrast of coloured text, icons and

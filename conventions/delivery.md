@@ -89,6 +89,19 @@ For pipeline-driven Cloudflare static hosting, follow the
 [static-site standard](cloudflare-static-sites.md). It selects the official
 Wrangler action and includes a complete consumer pipeline example.
 
+## WorkOS AuthKit for private previews
+
+Use the application's WorkOS Staging environment for internal previews and testing over
+Tailscale. Confirm the project and environment in the Dashboard before changing redirects.
+Register the preview's exact HTTPS callback and verify that the browser returns through
+the private route. If access is limited to named people, require their verified email
+addresses on the server and keep the allowlist and credentials in private deployment
+configuration.
+
+Use Production for customer-facing traffic. WorkOS requires billing information to
+activate Production, including for AuthKit's free tier. Confirm that the deployment
+calls for Production before requesting billing. [WorkOS environment guidance](https://workos.com/docs/authkit/environments)
+
 ## Feature delivery
 
 A feature follows the [feature-document standard](feature-documents.md).

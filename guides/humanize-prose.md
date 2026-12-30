@@ -405,7 +405,7 @@ the skill frontmatter and title are replaced; dash characters are written as cod
 longer overrides the dash rule. Update this page by re-reading the upstream file at a new commit and
 recording that commit here.
 
-Use the [upstream update reference](https://github.com/blader/humanizer/blob/772ddef05eaca885ea74a24eb3ff56c96a200a3b/SKILL.md) <!-- renovate: source-ref=main -->
+Use the [upstream update reference](https://github.com/blader/humanizer/blob/4440bf266fc1958ed52729e830c0c9139f6dbfc3/SKILL.md) <!-- renovate: source-ref=main -->
 to review new revisions. Change the provenance when the adaptation changes.
 
 The original is distributed under the MIT License:

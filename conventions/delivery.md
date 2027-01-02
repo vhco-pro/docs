@@ -167,7 +167,8 @@ the owner again.
 - **Mechanical work merges through gates.** A change is mechanical when executable checks against a fixed
   contract fully decide whether it is correct: an API wire contract and a provider's acceptance suite
   against the live API, a schema, a document format and its checker, a dependency's published interface.
-  Once every check passes on the exact head, it implements accepted scope, and no open question or owner
+  Once every check passes on the exact head, by a run or a [saved pass](testing.md#saved-passes) for that head's
+  inputs, it implements accepted scope, and no open question or owner
   decision is pending, the agent merges it. Examples: a provider PR implementing an accepted spec with
   passing acceptance tests, a follow-up verdict PR, a bot dependency update that passes, and test
   infrastructure whose own checks pass.

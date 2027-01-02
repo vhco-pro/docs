@@ -147,7 +147,7 @@ requires. A slow test with no lower-layer replacement stays, and the slowness be
 
 Run the tests a change can affect first: the changed package or file, its direct dependents and the
 tests that name the changed code. Then run the full suite once on the final change, uncached, before
-it ships. [Coding](coding.md#tests-and-changes) covers how to iterate on a long suite between those
+it ships. A [saved pass](testing.md#saved-passes) for the final change's inputs counts as that run. [Coding](coding.md#tests-and-changes) covers how to iterate on a long suite between those
 two runs.
 
 A selection helps with iteration. Record the full suite's result on the final commit and record

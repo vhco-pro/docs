@@ -76,13 +76,23 @@ the result. An empty database migrated by the tests is not evidence of the upgra
 A pass is evidence only when the run executed the tests that matter.
 
 - Run evidence uncached. A test runner that reuses earlier results, such as `go test` without
-  `-count=1`, replays a verdict from another environment.
+  `-count=1`, replays a verdict from another environment. A [saved pass](#saved-passes) is the one exception.
 - Read the run for skipped tests, not just the final status. A test that needs a dependency, a
   service or a file fails when that dependency is missing; it does not skip and report green.
 - A local replica of CI uses CI's toolchain and the installed dependencies match the lockfile. Check
   versions before treating a local pass as CI-matching evidence.
 - Evidence belongs to one exact commit. Before citing a CI run, confirm that it ran on your commit and
-  finished, not on a neighbouring commit or an earlier push.
+  finished, not on a neighbouring commit or an earlier push. A [saved pass](#saved-passes) is the one exception.
+
+### Saved passes
+
+vh-adlc can save that a declared check passed and report that pass again while the check's inputs stay the same.
+Such a pass counts as evidence for the current commit when both conditions hold:
+
+- The repository declares the check's inputs in its loop settings, and vh-adlc reports the check as reused.
+- The report names the check, the commit it ran on and the date of that run.
+
+Without both, run the check again. A test runner's own cache and a result copied by hand are not saved passes.
 
 ## Isolate tests
 
